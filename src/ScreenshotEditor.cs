@@ -52,7 +52,7 @@ sealed class ScreenshotEditor:Form {
  readonly DrawingCanvas canvas;readonly Bitmap desktop;Rectangle selection;readonly Rectangle monitor;readonly ToolTip tips=new ToolTip();readonly List<Control> frame=new List<Control>();FlowLayoutPanel toolbar,actions;Label areaGrip;Rectangle dragStart;Point mouseStart;int dragEdges;bool adjusting;readonly Keys copyShortcut;readonly string copyShortcutName;public Bitmap Result;public bool CopiedToClipboard;
  public ScreenshotEditor(Bitmap image,Rectangle source,AppSettings bindings=null){
   bindings=bindings??new AppSettings();copyShortcut=(Keys)bindings.CopyKey|(Keys)bindings.CopyModifiers;copyShortcutName=AppSettings.KeyName(bindings.CopyKey,bindings.CopyModifiers);
-  Text="Редактирование области скриншота";AutoScaleMode=AutoScaleMode.None;FormBorderStyle=FormBorderStyle.None;StartPosition=FormStartPosition.Manual;ShowInTaskbar=false;TopMost=true;KeyPreview=true;DoubleBuffered=true;
+  Text="FrameSnap — Редактирование области скриншота";AutoScaleMode=AutoScaleMode.None;FormBorderStyle=FormBorderStyle.None;StartPosition=FormStartPosition.Manual;ShowInTaskbar=false;TopMost=true;KeyPreview=true;DoubleBuffered=true;
   Font=new Font("Segoe UI",9);monitor=Screen.FromRectangle(source).Bounds;Bounds=monitor;
   selection=new Rectangle(source.X-monitor.X,source.Y-monitor.Y,image.Width,image.Height);
   desktop=new Bitmap(monitor.Width,monitor.Height);using(var g=Graphics.FromImage(desktop))g.CopyFromScreen(monitor.Location,Point.Empty,monitor.Size,CopyPixelOperation.SourceCopy);

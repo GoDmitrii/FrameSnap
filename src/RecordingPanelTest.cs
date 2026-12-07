@@ -7,7 +7,7 @@ using System.Windows.Forms;
 class RecordingPanelTest {
  [STAThread] static int Main(){Application.EnableVisualStyles();try{
   string root=AppDomain.CurrentDomain.BaseDirectory,path=Path.Combine(root,"test-panel",DateTime.Now.ToString("yyyyMMdd-HHmmss"));Directory.CreateDirectory(path);Environment.SetEnvironmentVariable("SCREENRECORDER_SETTINGS_FILE",Path.Combine(path,"settings.xml"));
-  var assembly=Assembly.LoadFrom(Path.Combine(root,"Экран.exe"));assembly.GetType("Bootstrap",true).GetMethod("Initialize").Invoke(null,null);var type=assembly.GetType("Recorder");var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+  var assembly=Assembly.LoadFrom(Path.Combine(root,"FrameSnap.exe"));assembly.GetType("Bootstrap",true).GetMethod("Initialize").Invoke(null,null);var type=assembly.GetType("Recorder");var flags=BindingFlags.Instance|BindingFlags.NonPublic;
   var work=Screen.PrimaryScreen.WorkingArea;var area=new Rectangle(work.X+50,work.Y+50,640,360);
   using(var background=new Form{FormBorderStyle=FormBorderStyle.None,StartPosition=FormStartPosition.Manual,Bounds=area,BackColor=Color.Magenta,TopMost=true})using(var app=(Form)Activator.CreateInstance(type,new object[]{false})){
    background.Show();app.Show();Application.DoEvents();((TextBox)type.GetField("folder",flags).GetValue(app)).Text=path;((CheckBox)type.GetField("systemAudio",flags).GetValue(app)).Checked=false;type.GetField("area",flags).SetValue(app,(Rectangle?)area);((CheckBox)type.GetField("cursor",flags).GetValue(app)).Checked=false;type.GetMethod("Start",flags).Invoke(app,null);

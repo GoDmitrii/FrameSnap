@@ -1,33 +1,33 @@
 [Setup]
 AppId={{BB22EB60-97FB-4B65-B199-167015F0D60B}
-AppName=Экран
-AppVersion=1.1.6
-AppVerName=Экран — запись видео и скриншоты
-DefaultDirName={localappdata}\Programs\Экран
+AppName=FrameSnap
+AppVersion=1.2.0
+AppVerName=FrameSnap 1.2.0 — запись видео и скриншоты
+DefaultDirName={localappdata}\Programs\FrameSnap
 DisableDirPage=no
 DisableProgramGroupPage=yes
-DefaultGroupName=Экран
+DefaultGroupName=FrameSnap
 PrivilegesRequired=lowest
 WizardStyle=modern
 SetupIconFile=assets\screen-recorder.ico
-UninstallDisplayIcon={app}\Экран.exe
+UninstallDisplayIcon={app}\FrameSnap.exe
 OutputDir=.
-OutputBaseFilename=Экран-Установка
+OutputBaseFilename=FrameSnap-Setup-1.2.0
 Compression=lzma2
 SolidCompression=yes
 MinVersion=10.0.19041
 CloseApplications=yes
 RestartApplications=no
-UninstallDisplayName=Экран — запись экрана и скриншоты
+UninstallDisplayName=FrameSnap — запись экрана и скриншоты
 
 [Languages]
 Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
 
 [Tasks]
-Name: "startup"; Description: "Запускать Экран при входе в Windows"; GroupDescription: "Дополнительно:"
+Name: "startup"; Description: "Запускать FrameSnap при входе в Windows"; GroupDescription: "Дополнительно:"
 
 [Files]
-Source: "release\Экран\Экран.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "release\FrameSnap\FrameSnap.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "README.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "NAudio-LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "tools\ffmpeg.exe"; DestDir: "{app}\tools"; Flags: ignoreversion
@@ -35,11 +35,17 @@ Source: "tools\FFmpeg-LICENSE"; DestDir: "{app}\tools"; Flags: ignoreversion
 Source: "tools\FFmpeg-README.txt"; DestDir: "{app}\tools"; Flags: ignoreversion
 
 [Icons]
-Name: "{userdesktop}\Запись экрана"; Filename: "{app}\Экран.exe"; WorkingDir: "{app}"; IconFilename: "{app}\Экран.exe"; Check: not WizardNoIcons
-Name: "{userprograms}\Экран\Запись экрана"; Filename: "{app}\Экран.exe"; WorkingDir: "{app}"; IconFilename: "{app}\Экран.exe"; Check: not WizardNoIcons
+Name: "{userdesktop}\FrameSnap"; Filename: "{app}\FrameSnap.exe"; WorkingDir: "{app}"; IconFilename: "{app}\FrameSnap.exe"; Check: not WizardNoIcons
+Name: "{userprograms}\FrameSnap\FrameSnap"; Filename: "{app}\FrameSnap.exe"; WorkingDir: "{app}"; IconFilename: "{app}\FrameSnap.exe"; Check: not WizardNoIcons
+
+[InstallDelete]
+Type: files; Name: "{app}\Экран.exe"
+Type: files; Name: "{userdesktop}\Запись экрана.lnk"
+Type: files; Name: "{userprograms}\Экран\Запись экрана.lnk"
+Type: dirifempty; Name: "{userprograms}\Экран"
 
 [Run]
-Filename: "{app}\Экран.exe"; Description: "Запустить программу Экран"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\FrameSnap.exe"; Description: "Запустить программу FrameSnap"; Flags: nowait postinstall skipifsilent
 
 [Code]
 function RegisterWindowMessage(lpString: String): Cardinal;
@@ -67,10 +73,11 @@ procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then
   begin
+    RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'ScreenRecorder');
     if WizardIsTaskSelected('startup') then
-      RegWriteStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'ScreenRecorder', '"' + ExpandConstant('{app}\Экран.exe') + '" --startup');
+      RegWriteStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'FrameSnap', '"' + ExpandConstant('{app}\FrameSnap.exe') + '" --startup');
     if not WizardIsTaskSelected('startup') then
-      RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'ScreenRecorder');
+      RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'FrameSnap');
   end;
 end;
 
@@ -79,8 +86,8 @@ var StartupCommand: String;
 begin
   if CurUninstallStep = usUninstall then
   begin
-    if RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'ScreenRecorder', StartupCommand) then
-      if CompareText(StartupCommand, '"' + ExpandConstant('{app}\Экран.exe') + '" --startup') = 0 then
-        RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'ScreenRecorder');
+    if RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'FrameSnap', StartupCommand) then
+      if CompareText(StartupCommand, '"' + ExpandConstant('{app}\FrameSnap.exe') + '" --startup') = 0 then
+        RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'FrameSnap');
   end;
 end;

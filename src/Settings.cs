@@ -28,7 +28,7 @@ public class AppSettings {
 sealed class HotkeySettingsForm:Form {
  public AppSettings Result;
  public HotkeySettingsForm(AppSettings settings){
-  Result=settings.Copy();Text="Настройки — горячие клавиши";Font=new Font("Segoe UI",10);ClientSize=new Size(570,395);FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;MinimizeBox=false;StartPosition=FormStartPosition.CenterParent;
+  Result=settings.Copy();Text="FrameSnap — Настройки горячих клавиш";Font=new Font("Segoe UI",10);ClientSize=new Size(570,395);FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;MinimizeBox=false;StartPosition=FormStartPosition.CenterParent;
   Controls.Add(new Label{Text="Горячие клавиши",Font=new Font("Segoe UI",17,FontStyle.Bold),AutoSize=true,Location=new Point(20,18)});
   Controls.Add(new Label{Text="Нажмите поле и нужную клавишу или сочетание с Ctrl, Alt, Shift.",AutoSize=true,Location=new Point(20,62)});
   Controls.Add(new Label{Text="Скриншот области экрана",AutoSize=true,Location=new Point(20,108)});

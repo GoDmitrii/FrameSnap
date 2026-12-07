@@ -6,7 +6,7 @@ using System.Windows.Forms;
 class HotkeyIntegrationTest {
  [STAThread]static int Main(){Application.EnableVisualStyles();try{
   string root=AppDomain.CurrentDomain.BaseDirectory,path=Path.Combine(root,"test-editor","hotkey-integration.xml");Environment.SetEnvironmentVariable("SCREENRECORDER_SETTINGS_FILE",path);
-  var assembly=Assembly.LoadFrom(Path.Combine(root,"Экран.exe"));assembly.GetType("Bootstrap",true).GetMethod("Initialize").Invoke(null,null);var type=assembly.GetType("Recorder");var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+  var assembly=Assembly.LoadFrom(Path.Combine(root,"FrameSnap.exe"));assembly.GetType("Bootstrap",true).GetMethod("Initialize").Invoke(null,null);var type=assembly.GetType("Recorder");var flags=BindingFlags.Instance|BindingFlags.NonPublic;
   using(var app=(Form)Activator.CreateInstance(type,new object[]{false})){
    app.Show();Application.DoEvents();Exception failure=null;
    using(var input=new Timer{Interval=200}){

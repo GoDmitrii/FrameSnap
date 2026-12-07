@@ -16,7 +16,7 @@ static class Bootstrap {
   using(var single=new Mutex(true,@"Local\ScreenRecorder.Desktop.SingleInstance",out first)){
   if(!first){PostMessage(new IntPtr(0xffff),RestoreMessage,IntPtr.Zero,IntPtr.Zero);return;}
   Initialize();
-  try{Run(Array.IndexOf(args,"--startup")>=0);}catch(Exception e){MessageBox.Show("Не удалось запустить программу.\n\n"+e.Message,"Экран",MessageBoxButtons.OK,MessageBoxIcon.Error);}
+  try{Run(Array.IndexOf(args,"--startup")>=0);}catch(Exception e){MessageBox.Show("Не удалось запустить программу.\n\n"+e.Message,"FrameSnap",MessageBoxButtons.OK,MessageBoxIcon.Error);}
   finally{single.ReleaseMutex();}
   }
  }

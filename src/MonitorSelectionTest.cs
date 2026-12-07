@@ -7,7 +7,7 @@ class MonitorSelectionTest {
  [STAThread] static int Main(){
   Application.EnableVisualStyles();
   try{
-   var assembly=Assembly.LoadFrom(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Экран.exe"));
+   var assembly=Assembly.LoadFrom(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"FrameSnap.exe"));
    assembly.GetType("Bootstrap",true).GetMethod("Initialize").Invoke(null,null);
    var type=assembly.GetType("Recorder",true);var flags=BindingFlags.NonPublic|BindingFlags.Instance;
    using(var app=(Form)Activator.CreateInstance(type,new object[]{false})){

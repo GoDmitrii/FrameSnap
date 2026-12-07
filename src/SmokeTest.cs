@@ -7,7 +7,7 @@ using System.Windows.Forms;
 class SmokeTest {
  [STAThread] static int Main(string[] args){
   string root=AppDomain.CurrentDomain.BaseDirectory;
-  var assembly=Assembly.LoadFrom(Path.Combine(root,args.Length>0?args[0]:"Экран.exe"));
+  var assembly=Assembly.LoadFrom(Path.Combine(root,args.Length>0?args[0]:"FrameSnap.exe"));
   assembly.GetType("Bootstrap",true).GetMethod("Initialize").Invoke(null,null);
   var type=assembly.GetType("Recorder",true);
   var flags=BindingFlags.Instance|BindingFlags.NonPublic;

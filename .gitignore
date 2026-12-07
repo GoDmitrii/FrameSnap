@@ -1,6 +1,6 @@
 tools/
 *.exe
-!dist/FrameSnap-Setup.exe
+!dist/FrameSnap-Setup*.exe
 *.zip
 test-*/
 *.log

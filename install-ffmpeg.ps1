@@ -16,4 +16,4 @@ foreach ($name in @('LICENSE','README.txt')) {
     $sourcePath = Join-Path $packagePath $name
     if (Test-Path -LiteralPath $sourcePath) { Copy-Item -LiteralPath $sourcePath -Destination (Join-Path $toolsPath ('FFmpeg-' + $name)) -Force }
 }
-Write-Host 'Готово. Можно запускать Экран.exe'
+Write-Host 'Готово. Можно запускать FrameSnap.exe'

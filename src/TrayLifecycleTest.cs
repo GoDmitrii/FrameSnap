@@ -6,7 +6,7 @@ using System.Threading;
 using System.Windows.Forms;
 class TrayLifecycleTest {
  [STAThread]static int Main(){Application.EnableVisualStyles();try{
-  string root=AppDomain.CurrentDomain.BaseDirectory;Environment.SetEnvironmentVariable("SCREENRECORDER_SETTINGS_FILE",Path.Combine(root,"test-tray","settings.xml"));var assembly=Assembly.LoadFrom(Path.Combine(root,"Экран.exe"));assembly.GetType("Bootstrap").GetMethod("Initialize").Invoke(null,null);var type=assembly.GetType("Recorder");var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+  string root=AppDomain.CurrentDomain.BaseDirectory;Environment.SetEnvironmentVariable("SCREENRECORDER_SETTINGS_FILE",Path.Combine(root,"test-tray","settings.xml"));var assembly=Assembly.LoadFrom(Path.Combine(root,"FrameSnap.exe"));assembly.GetType("Bootstrap").GetMethod("Initialize").Invoke(null,null);var type=assembly.GetType("Recorder");var flags=BindingFlags.Instance|BindingFlags.NonPublic;
   foreach(bool record in new[]{false,true})using(var app=(Form)Activator.CreateInstance(type,new object[]{false})){
    string path=Path.Combine(root,"test-tray",record?"recording":"idle");((TextBox)type.GetField("folder",flags).GetValue(app)).Text=path;
    app.Show();Application.DoEvents();var tray=(NotifyIcon)type.GetField("tray",flags).GetValue(app);if(!tray.Visible)throw new Exception("Значок трея не показан");

@@ -7,7 +7,7 @@ using System.Windows.Forms;
 class ScreenshotWorkflowTest {
  [STAThread] static int Main(){Application.EnableVisualStyles();try{
   string root=AppDomain.CurrentDomain.BaseDirectory;
-  var assembly=Assembly.LoadFrom(Path.Combine(root,"Экран.exe"));assembly.GetType("Bootstrap",true).GetMethod("Initialize").Invoke(null,null);
+  var assembly=Assembly.LoadFrom(Path.Combine(root,"FrameSnap.exe"));assembly.GetType("Bootstrap",true).GetMethod("Initialize").Invoke(null,null);
   var type=assembly.GetType("Recorder",true);var flags=BindingFlags.Instance|BindingFlags.NonPublic;
   using(var app=(Form)Activator.CreateInstance(type,new object[]{false})){
    string path=Path.Combine(root,"test-shots",Guid.NewGuid().ToString("N"));((TextBox)type.GetField("folder",flags).GetValue(app)).Text=path;

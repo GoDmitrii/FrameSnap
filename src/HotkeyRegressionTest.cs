@@ -8,7 +8,7 @@ class HotkeyRegressionTest {
  [DllImport("user32.dll")]static extern bool UnregisterHotKey(IntPtr h,int id);
  [STAThread]static int Main(){Application.EnableVisualStyles();try{
   string root=AppDomain.CurrentDomain.BaseDirectory,path=Path.Combine(root,"test-editor","hotkey-regression.xml");Environment.SetEnvironmentVariable("SCREENRECORDER_SETTINGS_FILE",path);
-  var assembly=Assembly.LoadFrom(Path.Combine(root,"Экран.exe"));assembly.GetType("Bootstrap").GetMethod("Initialize").Invoke(null,null);var type=assembly.GetType("Recorder");var st=assembly.GetType("AppSettings");var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+  var assembly=Assembly.LoadFrom(Path.Combine(root,"FrameSnap.exe"));assembly.GetType("Bootstrap").GetMethod("Initialize").Invoke(null,null);var type=assembly.GetType("Recorder");var st=assembly.GetType("AppSettings");var flags=BindingFlags.Instance|BindingFlags.NonPublic;
   var initial=Activator.CreateInstance(st);st.GetField("ScreenshotKey").SetValue(initial,(int)Keys.F24);st.GetField("ScreenshotModifiers").SetValue(initial,(int)(Keys.Control|Keys.Alt));st.GetField("VideoKey").SetValue(initial,(int)Keys.F23);st.GetField("VideoModifiers").SetValue(initial,(int)(Keys.Control|Keys.Alt));st.GetMethod("Save").Invoke(initial,new object[]{path});
   using(var app=(Form)Activator.CreateInstance(type))using(var competitor=new Form()){
    app.Show();Application.DoEvents();var register=type.GetMethod("RegisterShortcuts",flags);var settings=type.GetField("settings",flags).GetValue(app);
@@ -22,7 +22,7 @@ class HotkeyRegressionTest {
    }finally{UnregisterHotKey(competitor.Handle,71);}
    settings=type.GetField("settings",flags).GetValue(app);if(register.Invoke(app,new object[]{settings})!=null)throw new Exception("После освобождения клавиша не восстановилась");app.Close();
   }
-  var start=new System.Diagnostics.ProcessStartInfo(Path.Combine(root,"Экран.exe"),"--startup"){UseShellExecute=false,CreateNoWindow=true,WindowStyle=System.Diagnostics.ProcessWindowStyle.Hidden};
+  var start=new System.Diagnostics.ProcessStartInfo(Path.Combine(root,"FrameSnap.exe"),"--startup"){UseShellExecute=false,CreateNoWindow=true,WindowStyle=System.Diagnostics.ProcessWindowStyle.Hidden};
   using(var first=System.Diagnostics.Process.Start(start)){try{first.WaitForInputIdle(5000);using(var second=System.Diagnostics.Process.Start(start)){if(!second.WaitForExit(5000))throw new Exception("Вторая копия осталась работать");}if(first.HasExited)throw new Exception("Первая копия закрылась");Console.WriteLine("PASS: second launch activates first instance");}finally{first.CloseMainWindow();first.WaitForExit(5000);}}
   Console.WriteLine("PASS: repeated registration; accurate conflict; independent save; recovery");return 0;
  }catch(Exception e){Console.Error.WriteLine(e);return 1;}}

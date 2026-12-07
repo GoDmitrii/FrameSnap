@@ -31,11 +31,11 @@ class Recorder : Form {
  string FF { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"tools","ffmpeg.exe"); } }
  public Recorder():this(true){}
  public Recorder(bool globalHotkeys){useGlobalHotkeys=globalHotkeys;
-  Text="Экран • Видео и скриншоты"; ClientSize=new Size(620,600); FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false; StartPosition=FormStartPosition.CenterScreen;
+  Text="FrameSnap 1.2.0 • Видео и скриншоты"; ClientSize=new Size(620,600); FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false; StartPosition=FormStartPosition.CenterScreen;
   Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
   Font=new Font("Segoe UI",10); BackColor=Color.FromArgb(245,247,251);
-  var title=new Label{Text="Запись экрана",Font=new Font("Segoe UI",23,FontStyle.Bold),AutoSize=true,Location=new Point(25,20)};Controls.Add(title);
-  settingsButton.Text="☰ Настройки";settingsButton.SetBounds(430,25,165,36);var menu=new ContextMenuStrip();menu.Items.Add("Горячие клавиши…",null,delegate{EditHotkeys();});settingsButton.Click+=delegate{menu.Show(settingsButton,new Point(0,settingsButton.Height));};Controls.Add(settingsButton);
+  var title=new Label{Text="FrameSnap",Font=new Font("Segoe UI",23,FontStyle.Bold),AutoSize=true,Location=new Point(25,20)};Controls.Add(title);
+  settingsButton.Text="☰ Настройки";settingsButton.SetBounds(430,25,165,36);var menu=new ContextMenuStrip();menu.Items.Add("Горячие клавиши…",null,delegate{EditHotkeys();});menu.Items.Add("О программе — версия 1.2.0",null,delegate{MessageBox.Show(this,"FrameSnap\nВерсия 1.2.0\nЗапись экрана и скриншоты","О FrameSnap",MessageBoxButtons.OK,MessageBoxIcon.Information);});settingsButton.Click+=delegate{menu.Show(settingsButton,new Point(0,settingsButton.Height));};Controls.Add(settingsButton);
   var startupItem=new ToolStripMenuItem("Запускать при старте Windows");
   menu.Opening+=delegate{try{startupItem.Checked=WindowsStartup.IsEnabled();startupItem.Enabled=true;}catch{startupItem.Enabled=false;}};
   startupItem.Click+=delegate{try{bool enabled=!WindowsStartup.IsEnabled();WindowsStartup.SetEnabled(enabled,Application.ExecutablePath);startupItem.Checked=enabled;status.Text=enabled?"Автозапуск включён — при входе в Windows программа свернётся":"Автозапуск выключен";}catch(Exception e){MessageBox.Show(this,e.Message,"Не удалось изменить автозапуск");}};
@@ -56,7 +56,7 @@ class Recorder : Form {
   };
   AddLabel("Микрофон можно выключать и включать во время записи",25,260);
   audio.SetBounds(25,288,570,30);audio.DropDownStyle=ComboBoxStyle.DropDownList;Controls.Add(audio);
-  AddLabel("Папка для видео MP4",25,338);folder.SetBounds(25,365,455,30);folder.Text=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos),"Запись экрана");Controls.Add(folder);
+  AddLabel("Папка для видео MP4",25,338);folder.SetBounds(25,365,455,30);folder.Text=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos),"FrameSnap");Controls.Add(folder);
   var browse=new Button{Text="Обзор…"};browse.SetBounds(490,362,105,34);browse.Click+=delegate{using(var d=new FolderBrowserDialog()){if(d.ShowDialog()==DialogResult.OK)folder.Text=d.SelectedPath;}};Controls.Add(browse);
   start.Text="●  Начать запись";start.SetBounds(25,418,205,45);start.BackColor=Color.FromArgb(38,99,230);start.ForeColor=Color.White;start.FlatStyle=FlatStyle.Flat;start.Click+=delegate{Start();};Controls.Add(start);
   stop.Text="■  Остановить";stop.SetBounds(245,418,165,45);stop.Enabled=false;stop.Click+=delegate{Stop();};Controls.Add(stop);
@@ -93,7 +93,7 @@ class Recorder : Form {
   trayMenu.Items.Add(new ToolStripSeparator());trayMenu.Items.Add("Горячие клавиши…",null,delegate{RestoreFromTray();EditHotkeys();});
   trayMenu.Items.Add(new ToolStripSeparator());trayMenu.Items.Add("Выход",null,delegate{ExitApplication();});
   trayMenu.Opening+=delegate{cursorItem.Checked=cursor.Checked;cursorItem.Enabled=process==null&&!finalizing&&!choosingRecordingArea;video.Text=process!=null?"Остановить запись":"Начать запись";video.Enabled=!finalizing&&!takingScreenshot&&!choosingRecordingArea;selectArea.Enabled=process==null&&!finalizing&&!takingScreenshot&&!choosingRecordingArea;refreshMonitors();};
-  tray=new NotifyIcon{Icon=Icon,Text="Экран — видео и скриншоты",ContextMenuStrip=trayMenu,Visible=true};tray.DoubleClick+=delegate{RestoreFromTray();};
+  tray=new NotifyIcon{Icon=Icon,Text="FrameSnap 1.2.0 — видео и скриншоты",ContextMenuStrip=trayMenu,Visible=true};tray.DoubleClick+=delegate{RestoreFromTray();};
  }
  public void HideToTray(){ShowInTaskbar=false;WindowState=FormWindowState.Minimized;Hide();UpdateRecordingPanel();}
  void RestoreFromTray(){ShowInTaskbar=true;Show();WindowState=FormWindowState.Normal;Activate();SetForegroundWindow(Handle);}
@@ -179,7 +179,7 @@ class Recorder : Form {
    Directory.CreateDirectory(folder.Text);Rectangle r=area??Screen.AllScreens[screens.SelectedIndex].Bounds;r.Width-=r.Width%2;r.Height-=r.Height%2;if(r.Width<2||r.Height<2)throw new Exception("Выберите область большего размера.");
    CloseRecordingPanel();recordingArea=r;recordingHasArea=area.HasValue;
    output=Path.Combine(folder.Text,"Запись_"+DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss_fff")+".mp4");
-   workFolder=Path.Combine(folder.Text,".Экран-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(workFolder);videoFile=Path.Combine(workFolder,"video.mp4");
+   workFolder=Path.Combine(folder.Text,".FrameSnap-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(workFolder);videoFile=Path.Combine(workFolder,"video.mp4");
    tracks.Clear();micTrack=null;
    if(systemAudio.Checked)tracks.Add(new AudioTrack(true,null,Path.Combine(workFolder,"computer.wav")));
    if(microphone.Checked&&microphoneIds.Count>0){micTrack=new AudioTrack(false,microphoneIds[audio.SelectedIndex],Path.Combine(workFolder,"microphone.wav"));tracks.Add(micTrack);}
