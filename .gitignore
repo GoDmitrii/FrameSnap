@@ -1,0 +1,14 @@
+tools/
+*.exe
+!dist/FrameSnap-Setup.exe
+*.zip
+test-*/
+*.log
+test-output/
+SmokeTest.exe
+release/
+Экран-Windows.zip
+test-standalone/
+test-features/
+Экран-Установка.exe
+test-install/
