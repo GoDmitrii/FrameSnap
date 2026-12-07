@@ -1,8 +1,8 @@
 [Setup]
 AppId={{BB22EB60-97FB-4B65-B199-167015F0D60B}
 AppName=FrameSnap
-AppVersion=1.2.1
-AppVerName=FrameSnap 1.2.1 — запись видео и скриншоты
+AppVersion=1.3.0
+AppVerName=FrameSnap 1.3.0 — запись видео и скриншоты
 DefaultDirName={localappdata}\Programs\FrameSnap
 DisableDirPage=no
 DisableProgramGroupPage=yes
@@ -12,7 +12,7 @@ WizardStyle=modern
 SetupIconFile=assets\screen-recorder.ico
 UninstallDisplayIcon={app}\FrameSnap.exe
 OutputDir=.
-OutputBaseFilename=FrameSnap-Setup-1.2.1
+OutputBaseFilename=FrameSnap-Setup-1.3.0
 Compression=lzma2
 SolidCompression=yes
 MinVersion=10.0.19041
