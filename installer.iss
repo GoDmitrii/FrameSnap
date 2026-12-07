@@ -1,8 +1,8 @@
 [Setup]
 AppId={{BB22EB60-97FB-4B65-B199-167015F0D60B}
 AppName=FrameSnap
-AppVersion=1.2.0
-AppVerName=FrameSnap 1.2.0 — запись видео и скриншоты
+AppVersion=1.2.1
+AppVerName=FrameSnap 1.2.1 — запись видео и скриншоты
 DefaultDirName={localappdata}\Programs\FrameSnap
 DisableDirPage=no
 DisableProgramGroupPage=yes
@@ -12,7 +12,7 @@ WizardStyle=modern
 SetupIconFile=assets\screen-recorder.ico
 UninstallDisplayIcon={app}\FrameSnap.exe
 OutputDir=.
-OutputBaseFilename=FrameSnap-Setup-1.2.0
+OutputBaseFilename=FrameSnap-Setup-1.2.1
 Compression=lzma2
 SolidCompression=yes
 MinVersion=10.0.19041
@@ -53,16 +53,53 @@ function RegisterWindowMessage(lpString: String): Cardinal;
 function PostMessage(hWnd: Integer; Msg: Cardinal; wParam, lParam: Integer): Boolean;
   external 'PostMessageW@user32.dll stdcall';
 
+function OpenEvent(DesiredAccess: Cardinal; InheritHandle: Boolean; Name: String): THandle;
+  external 'OpenEventW@kernel32.dll stdcall';
+function SetEvent(EventHandle: THandle): Boolean;
+  external 'SetEvent@kernel32.dll stdcall';
+function CloseHandle(Handle: THandle): Boolean;
+  external 'CloseHandle@kernel32.dll stdcall';
+function FindWindow(ClassName: Integer; WindowName: String): THandle;
+  external 'FindWindowW@user32.dll stdcall';
+
+type
+  TUpdateMessage = record
+    Window: THandle;
+    Msg: Cardinal;
+    WParam: LongWord;
+    LParam: Longint;
+    Time: Cardinal;
+    X: Longint;
+    Y: Longint;
+    PrivateData: Cardinal;
+  end;
+function PeekMessage(var Msg: TUpdateMessage; Window: THandle; MinFilter, MaxFilter, Remove: Cardinal): Boolean;
+  external 'PeekMessageW@user32.dll stdcall';
+function TranslateMessage(var Msg: TUpdateMessage): Boolean;
+  external 'TranslateMessage@user32.dll stdcall';
+function DispatchMessage(var Msg: TUpdateMessage): Longint;
+  external 'DispatchMessageW@user32.dll stdcall';
+
 function PrepareToInstall(var NeedsRestart: Boolean): String;
-var Attempts: Integer;
+var Attempts: Integer; Signal, Window: THandle; Pending: TUpdateMessage;
 begin
   Result := '';
   if CheckForMutexes('Local\ScreenRecorder.Desktop.SingleInstance') then
   begin
+    Signal := OpenEvent(2, False, 'Local\FrameSnap.ExitForUpdate');
+    if Signal <> 0 then begin SetEvent(Signal); CloseHandle(Signal); end;
+    Window := FindWindow(0, 'FrameSnap 1.2.0 • Видео и скриншоты');
+    if Window <> 0 then PostMessage(Window, RegisterWindowMessage('ScreenRecorder.Desktop.ExitForUpdate.01'), 0, 0);
     PostMessage($FFFF, RegisterWindowMessage('ScreenRecorder.Desktop.ExitForUpdate.01'), 0, 0);
     for Attempts := 1 to 600 do
     begin
       if not CheckForMutexes('Local\ScreenRecorder.Desktop.SingleInstance') then Exit;
+      while PeekMessage(Pending, 0, 0, 0, 1) do
+      begin
+        if Pending.Msg = $0012 then begin Result := 'Установка отменена.'; Exit; end;
+        TranslateMessage(Pending);
+        DispatchMessage(Pending);
+      end;
       Sleep(100);
     end;
     Result := 'Программа ещё работает. Дождитесь сохранения записи. Если установлена старая версия, выберите «Выход» в её меню трея и повторите установку.';

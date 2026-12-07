@@ -21,7 +21,7 @@ class TrayLifecycleTest {
    if(record&&type.GetField("process",flags).GetValue(app)==null)throw new Exception("Крестик остановил запись");
    type.GetMethod("RestoreFromTray",flags).Invoke(app,null);Application.DoEvents();if(!app.Visible||!app.ShowInTaskbar)throw new Exception("Окно не восстановилось");
    var until=DateTime.UtcNow.AddSeconds(record?2:0);while(DateTime.UtcNow<until){Application.DoEvents();Thread.Sleep(20);}
-   var menu=(ContextMenuStrip)type.GetField("trayMenu",flags).GetValue(app);uint updateMessage=(uint)assembly.GetType("Bootstrap").GetField("UpdateExitMessage").GetValue(null);object[] request={Message.Create(app.Handle,(int)updateMessage,IntPtr.Zero,IntPtr.Zero)};type.GetMethod("WndProc",flags).Invoke(app,request);
+   var menu=(ContextMenuStrip)type.GetField("trayMenu",flags).GetValue(app);uint updateMessage=(uint)assembly.GetType("Bootstrap").GetField("UpdateExitMessage").GetValue(null);object[] request={Message.Create(app.Handle,(int)updateMessage,IntPtr.Zero,IntPtr.Zero)};using(var signal=EventWaitHandle.OpenExisting(@"Local\FrameSnap.ExitForUpdate"))signal.Set();
    until=DateTime.UtcNow.AddSeconds(20);while(!app.IsDisposed&&DateTime.UtcNow<until){Application.DoEvents();Thread.Sleep(20);}if(!app.IsDisposed)throw new Exception("Выход не закрыл программу");if(record&&Directory.GetFiles(path,"*.mp4").Length==0)throw new Exception("Выход не сохранил видео");
    Console.WriteLine(record?"PASS: close keeps recording; tray Exit saves video and exits":"PASS: tray icon, close-to-tray, restore, explicit Exit");
   }return 0;
