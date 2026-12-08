@@ -10,8 +10,13 @@ public class AppSettings {
  public int CopyKey=(int)Keys.C;public int CopyModifiers=(int)Keys.Control;
  public int AreaVideoKey=(int)Keys.F8;public int AreaVideoModifiers=(int)(Keys.Control|Keys.Shift);
  public int QualityIndex=2;
+ public string MonitorName="",MicrophoneId="",OutputFolder="";
+ public bool RecordCursor=true,RecordSystemAudio=true,RecordMicrophone=false,HasRecordingArea=false;
+ public int AreaX,AreaY,AreaWidth,AreaHeight;
+ public int DrawingColor=Color.FromArgb(244,67,54).ToArgb(),DrawingWidth=4;
+
  public static string FilePath {get{return Environment.GetEnvironmentVariable("SCREENRECORDER_SETTINGS_FILE")??Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"ScreenRecorder","settings.xml");}}
- public static AppSettings Load(string path){try{using(var file=File.OpenRead(path)){var value=(AppSettings)new XmlSerializer(typeof(AppSettings)).Deserialize(file);value.Validate();return value;}}catch{return new AppSettings();}}
+ public static AppSettings Load(string path){foreach(string candidate in new[]{path,path+".bak"})try{using(var file=File.OpenRead(candidate)){var value=(AppSettings)new XmlSerializer(typeof(AppSettings)).Deserialize(file);value.Validate();return value;}}catch{}return new AppSettings();}
  public void Validate(){
   if(QualityIndex<0||QualityIndex>5)QualityIndex=2;
   int mask=(int)(Keys.Control|Keys.Shift|Keys.Alt);ScreenshotModifiers&=mask;VideoModifiers&=mask;AreaVideoModifiers&=mask;CopyModifiers&=mask;
@@ -20,7 +25,7 @@ public class AppSettings {
   Keys copy=(Keys)CopyKey|(Keys)CopyModifiers;if(copy==Keys.Enter||copy==Keys.Escape||copy==Keys.Delete||copy==(Keys.Control|Keys.Z)||copy==(Keys.Control|Keys.Y))throw new InvalidDataException("Это сочетание уже используется в редакторе");
  }
  public static bool ValidKey(int value){return value>0&&value<256&&value!=(int)Keys.ControlKey&&value!=(int)Keys.ShiftKey&&value!=(int)Keys.Menu&&value!=(int)Keys.LWin&&value!=(int)Keys.RWin;}
- public void Save(string path){Validate();Directory.CreateDirectory(Path.GetDirectoryName(path));string temp=path+".tmp";using(var file=File.Create(temp))new XmlSerializer(typeof(AppSettings)).Serialize(file,this);if(File.Exists(path))File.Replace(temp,path,null);else File.Move(temp,path);}
+ public void Save(string path){Validate();Directory.CreateDirectory(Path.GetDirectoryName(path));string temp=path+".tmp";using(var file=File.Create(temp))new XmlSerializer(typeof(AppSettings)).Serialize(file,this);if(File.Exists(path))File.Replace(temp,path,path+".bak");else File.Move(temp,path);}
  public AppSettings Copy(){return (AppSettings)MemberwiseClone();}
  public static uint NativeModifiers(int modifiers){var m=(Keys)modifiers;return (uint)(((m&Keys.Alt)!=0?1:0)|((m&Keys.Control)!=0?2:0)|((m&Keys.Shift)!=0?4:0)|0x4000);}
  public static string KeyName(int key,int modifiers){return (((Keys)modifiers&Keys.Control)!=0?"Ctrl+":"")+(((Keys)modifiers&Keys.Alt)!=0?"Alt+":"")+(((Keys)modifiers&Keys.Shift)!=0?"Shift+":"")+(key==(int)Keys.PrintScreen?"PrtScr":(key>=(int)Keys.D0&&key<=(int)Keys.D9?(key-(int)Keys.D0).ToString():((Keys)key).ToString()));}

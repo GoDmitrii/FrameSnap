@@ -58,6 +58,7 @@ sealed class ScreenshotEditor:Form {
   desktop=new Bitmap(monitor.Width,monitor.Height);using(var g=Graphics.FromImage(desktop))g.CopyFromScreen(monitor.Location,Point.Empty,monitor.Size,CopyPixelOperation.SourceCopy);
   using(var g=Graphics.FromImage(desktop))g.DrawImageUnscaled(image,selection.Location);
   canvas=new DrawingCanvas(desktop){NativeSize=true,Origin=selection.Location,Dock=DockStyle.None,Bounds=selection};Controls.Add(canvas);
+  canvas.Ink=Color.FromArgb(bindings.DrawingColor);canvas.LineWidth=Math.Max(1,Math.Min(30,bindings.DrawingWidth));FormClosed+=delegate{Color ink=canvas.Ink;bindings.DrawingColor=ink.ToArgb();bindings.DrawingWidth=(int)canvas.LineWidth;};
   canvas.RegionDown=delegate(object sender,MouseEventArgs e){BeginAdjust((Control)sender,e,0);};canvas.RegionMove=AdjustMove;canvas.RegionUp=EndAdjust;
   toolbar=new FlowLayoutPanel{Size=new Size(Math.Min(550,monitor.Width-12),44),Padding=new Padding(5),BackColor=Color.FromArgb(25,39,58),WrapContents=false};
   int x=Math.Max(6,Math.Min(monitor.Width-toolbar.Width-6,selection.Left));
@@ -68,7 +69,7 @@ sealed class ScreenshotEditor:Form {
   for(int i=0;i<names.Length;i++){int index=i;var button=ToolButton(icons[i],names[i]);buttons.Add(button);if(i==(int)DrawingTool.Move)button.BackColor=Color.FromArgb(42,112,190);button.Click+=delegate{canvas.MoveRegionMode=false;canvas.Cursor=Cursors.Cross;canvas.Tool=(DrawingTool)index;foreach(var b in buttons)b.BackColor=Color.FromArgb(25,39,58);button.BackColor=Color.FromArgb(42,112,190);};toolbar.Controls.Add(button);}
   var moveArea=ToolButton("▣","Передвинуть всю область (рисунки перемещаются вместе с ней)");moveArea.Click+=delegate{canvas.MoveRegionMode=true;canvas.Cursor=Cursors.SizeAll;foreach(var b in buttons)b.BackColor=Color.FromArgb(25,39,58);};toolbar.Controls.Add(moveArea);
   var color=ToolButton("●","Цвет рисунка");color.ForeColor=canvas.Ink;color.Click+=delegate{using(var dialog=new ColorDialog{Color=canvas.Ink,FullOpen=true})if(dialog.ShowDialog(this)==DialogResult.OK){canvas.SetInk(dialog.Color);color.ForeColor=dialog.Color;}};toolbar.Controls.Add(color);
-  var width=new NumericUpDown{Minimum=1,Maximum=30,Value=4,Width=48,Margin=new Padding(5,5,5,0)};tips.SetToolTip(width,"Толщина линии в пикселях");width.ValueChanged+=delegate{canvas.SetLineWidth((float)width.Value);};toolbar.Controls.Add(width);
+  var width=new NumericUpDown{Minimum=1,Maximum=30,Value=(decimal)canvas.LineWidth,Width=48,Margin=new Padding(5,5,5,0)};tips.SetToolTip(width,"Толщина линии в пикселях");width.ValueChanged+=delegate{canvas.SetLineWidth((float)width.Value);};toolbar.Controls.Add(width);
   var undo=ToolButton("↶","Отменить — Ctrl+Z");undo.Click+=delegate{canvas.Undo();};toolbar.Controls.Add(undo);
   var redo=ToolButton("↷","Повторить — Ctrl+Y");redo.Click+=delegate{canvas.Redo();};toolbar.Controls.Add(redo);
   var delete=ToolButton("×","Удалить выбранный рисунок — Delete");delete.Click+=delegate{canvas.DeleteSelected();};toolbar.Controls.Add(delete);

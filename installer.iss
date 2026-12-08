@@ -1,8 +1,8 @@
 [Setup]
 AppId={{BB22EB60-97FB-4B65-B199-167015F0D60B}
 AppName=FrameSnap
-AppVersion=1.3.0
-AppVerName=FrameSnap 1.3.0 — запись видео и скриншоты
+AppVersion=1.3.1
+AppVerName=FrameSnap 1.3.1 — запись видео и скриншоты
 DefaultDirName={localappdata}\Programs\FrameSnap
 DisableDirPage=no
 DisableProgramGroupPage=yes
@@ -12,7 +12,7 @@ WizardStyle=modern
 SetupIconFile=assets\screen-recorder.ico
 UninstallDisplayIcon={app}\FrameSnap.exe
 OutputDir=.
-OutputBaseFilename=FrameSnap-Setup-1.3.0
+OutputBaseFilename=FrameSnap-Setup-1.3.1
 Compression=lzma2
 SolidCompression=yes
 MinVersion=10.0.19041
@@ -48,6 +48,15 @@ Type: dirifempty; Name: "{userprograms}\Экран"
 Filename: "{app}\FrameSnap.exe"; Description: "Запустить программу FrameSnap"; Flags: nowait postinstall skipifsilent
 
 [Code]
+procedure InitializeWizard();
+begin
+  if RegKeyExists(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{BB22EB60-97FB-4B65-B199-167015F0D60B}_is1') then
+  begin
+    if RegValueExists(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'FrameSnap') or RegValueExists(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'ScreenRecorder') then WizardSelectTasks('startup')
+    else WizardSelectTasks('!startup');
+  end;
+end;
+
 function RegisterWindowMessage(lpString: String): Cardinal;
   external 'RegisterWindowMessageW@user32.dll stdcall';
 function PostMessage(hWnd: Integer; Msg: Cardinal; wParam, lParam: Integer): Boolean;

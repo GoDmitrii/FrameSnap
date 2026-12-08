@@ -21,7 +21,7 @@ class Recorder : Form {
  AudioTrack micTrack;
  Process process; Rectangle? area; string output,videoFile,workFolder; StringBuilder errors=new StringBuilder(); DateTime since; bool stopping,closing,finalizing;
  System.Windows.Forms.Timer timer=new System.Windows.Forms.Timer();
- bool takingScreenshot,choosingRecordingArea;
+ bool takingScreenshot,choosingRecordingArea,loadingPreferences=true;readonly System.Windows.Forms.Timer preferenceSave=new System.Windows.Forms.Timer();
  AppSettings settings=AppSettings.Load(AppSettings.FilePath);Label shortcutHint=new Label();Button settingsButton=new Button();
  readonly bool useGlobalHotkeys;
  RecordingPanel recordingPanel;Rectangle recordingArea;
@@ -32,11 +32,11 @@ class Recorder : Form {
  string FF { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"tools","ffmpeg.exe"); } }
  public Recorder():this(true){}
  public Recorder(bool globalHotkeys){useGlobalHotkeys=globalHotkeys;
-  Text="FrameSnap 1.3.0 • Видео и скриншоты"; ClientSize=new Size(620,600); FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false; StartPosition=FormStartPosition.CenterScreen;
+  Text="FrameSnap 1.3.1 • Видео и скриншоты"; ClientSize=new Size(620,600); FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false; StartPosition=FormStartPosition.CenterScreen;
   Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
   Font=new Font("Segoe UI",10); BackColor=Color.FromArgb(245,247,251);
   var title=new Label{Text="FrameSnap",Font=new Font("Segoe UI",23,FontStyle.Bold),AutoSize=true,Location=new Point(25,20)};Controls.Add(title);
-  settingsButton.Text="☰ Настройки";settingsButton.SetBounds(430,25,165,36);var menu=new ContextMenuStrip();menu.Items.Add("Проверить обновления…",null,delegate{CheckUpdates(true);});menu.Items.Add("Горячие клавиши…",null,delegate{EditHotkeys();});menu.Items.Add("О программе — версия 1.3.0",null,delegate{MessageBox.Show(this,"FrameSnap\nВерсия 1.3.0\nЗапись экрана и скриншоты","О FrameSnap",MessageBoxButtons.OK,MessageBoxIcon.Information);});settingsButton.Click+=delegate{menu.Show(settingsButton,new Point(0,settingsButton.Height));};Controls.Add(settingsButton);
+  settingsButton.Text="☰ Настройки";settingsButton.SetBounds(430,25,165,36);var menu=new ContextMenuStrip();menu.Items.Add("Проверить обновления…",null,delegate{CheckUpdates(true);});menu.Items.Add("Горячие клавиши…",null,delegate{EditHotkeys();});menu.Items.Add("О программе — версия 1.3.1",null,delegate{MessageBox.Show(this,"FrameSnap\nВерсия 1.3.1\nЗапись экрана и скриншоты","О FrameSnap",MessageBoxButtons.OK,MessageBoxIcon.Information);});settingsButton.Click+=delegate{menu.Show(settingsButton,new Point(0,settingsButton.Height));};Controls.Add(settingsButton);
   var startupItem=new ToolStripMenuItem("Запускать при старте Windows");
   menu.Opening+=delegate{try{startupItem.Checked=WindowsStartup.IsEnabled();startupItem.Enabled=true;}catch{startupItem.Enabled=false;}};
   startupItem.Click+=delegate{try{bool enabled=!WindowsStartup.IsEnabled();WindowsStartup.SetEnabled(enabled,Application.ExecutablePath);startupItem.Checked=enabled;status.Text=enabled?"Автозапуск включён — при входе в Windows программа свернётся":"Автозапуск выключен";}catch(Exception e){MessageBox.Show(this,e.Message,"Не удалось изменить автозапуск");}};
@@ -67,11 +67,28 @@ class Recorder : Form {
   status.SetBounds(25,536,575,30);status.Text="Готово";Controls.Add(status);
   shortcutHint.SetBounds(25,570,575,25);shortcutHint.Font=new Font("Segoe UI",9);Controls.Add(shortcutHint);UpdateHotkeyHint();
   timer.Interval=500;timer.Tick+=delegate{if(process!=null&&!stopping)status.Text="● Идёт запись  "+(DateTime.Now-since).ToString(@"hh\:mm\:ss")+" • "+AppSettings.KeyName(settings.VideoKey,settings.VideoModifiers)+" — стоп";};
-  Shown+=delegate{string failure=RegisterShortcuts(settings);if(failure!=null)status.Text=failure;LoadAudio();};
-  FormClosing+=delegate(object sender,FormClosingEventArgs e){if(!exitRequested&&e.CloseReason==CloseReason.UserClosing){e.Cancel=true;HideToTray();return;}if(process!=null||finalizing||takingScreenshot){e.Cancel=true;closing=true;Stop();}else{UnregisterShortcuts();try{settings.QualityIndex=quality.SelectedIndex;settings.Save(AppSettings.FilePath);}catch{}}};
+  Shown+=delegate{string failure=RegisterShortcuts(settings);if(failure!=null)status.Text=failure;LoadAudio();loadingPreferences=true;try{int mic=microphoneIds.IndexOf(settings.MicrophoneId);if(mic>=0)audio.SelectedIndex=mic;microphone.Checked=settings.RecordMicrophone&&microphoneIds.Count>0;}finally{loadingPreferences=false;}};
+  FormClosing+=delegate(object sender,FormClosingEventArgs e){if(!exitRequested&&e.CloseReason==CloseReason.UserClosing){e.Cancel=true;HideToTray();return;}if(process!=null||finalizing||takingScreenshot){e.Cancel=true;closing=true;Stop();}else{UnregisterShortcuts();SavePreferences();}};
   Resize+=delegate{UpdateRecordingPanel();};FormClosed+=delegate{CloseRecordingPanel();};
+  RestorePreferences();preferenceSave.Interval=500;preferenceSave.Tick+=delegate{preferenceSave.Stop();SavePreferences();};
+  EventHandler changed=delegate{if(!loadingPreferences){preferenceSave.Stop();preferenceSave.Start();}};
+  quality.SelectedIndexChanged+=changed;screens.SelectedIndexChanged+=changed;audio.SelectedIndexChanged+=changed;folder.TextChanged+=changed;cursor.CheckedChanged+=changed;systemAudio.CheckedChanged+=changed;microphone.CheckedChanged+=changed;
+  loadingPreferences=false;
   InitializeTray();if(useGlobalHotkeys){updateCheckTimer.Interval=30000;updateCheckTimer.Tick+=delegate{updateCheckTimer.Interval=4*60*60*1000;CheckUpdates(false);};updateCheckTimer.Start();}updateWatch.Interval=250;updateWatch.Tick+=delegate{if(updateSignal.WaitOne(0))ExitForUpdate();};updateWatch.Start();
  }
+ void RestorePreferences(){
+  int monitor=-1;for(int i=0;i<Screen.AllScreens.Length;i++)if(Screen.AllScreens[i].DeviceName==settings.MonitorName)monitor=i;
+  if(monitor>=0)screens.SelectedIndex=monitor;
+  cursor.Checked=settings.RecordCursor;systemAudio.Checked=settings.RecordSystemAudio;
+  if(!String.IsNullOrWhiteSpace(settings.OutputFolder))folder.Text=settings.OutputFolder;
+  if(monitor>=0&&settings.HasRecordingArea){var bounds=Screen.AllScreens[monitor].Bounds;var saved=new Rectangle(bounds.X+settings.AreaX,bounds.Y+settings.AreaY,Math.Max(0,settings.AreaWidth),Math.Max(0,settings.AreaHeight));if(saved.Width>=16&&saved.Height>=16&&bounds.Contains(saved)){area=saved;region.Text=saved.Width+" × "+saved.Height;resetRegion.Enabled=true;}}
+ }
+ void SavePreferences(){if(loadingPreferences||IsDisposed)return;try{
+  settings.QualityIndex=quality.SelectedIndex;settings.OutputFolder=folder.Text;settings.RecordCursor=cursor.Checked;settings.RecordSystemAudio=systemAudio.Checked;settings.RecordMicrophone=microphone.Checked;
+  if(audio.SelectedIndex>=0&&audio.SelectedIndex<microphoneIds.Count)settings.MicrophoneId=microphoneIds[audio.SelectedIndex];
+  if(screens.SelectedIndex>=0){var screen=Screen.AllScreens[screens.SelectedIndex];settings.MonitorName=screen.DeviceName;if(area.HasValue){settings.AreaX=area.Value.X-screen.Bounds.X;settings.AreaY=area.Value.Y-screen.Bounds.Y;settings.AreaWidth=area.Value.Width;settings.AreaHeight=area.Value.Height;}}
+  settings.HasRecordingArea=area.HasValue;settings.Save(AppSettings.FilePath);
+ }catch(Exception e){status.Text="Не удалось сохранить настройки: "+e.Message;}}
  bool UpdateBusy(){return process!=null||finalizing||takingScreenshot||choosingRecordingArea;}
  void CheckUpdates(bool manual){if(checkingUpdate||downloadingUpdate||exitRequested)return;if(UpdateBusy()){if(manual)MessageBox.Show("Завершите запись или редактирование перед обновлением.","FrameSnap");return;}checkingUpdate=true;
   ThreadPool.QueueUserWorkItem(delegate{UpdateInfo update=null;string error=null;try{update=AppUpdater.Check();}catch(Exception e){error=e.Message;}
@@ -105,12 +122,12 @@ class Recorder : Form {
   trayMenu.Items.Add(new ToolStripSeparator());trayMenu.Items.Add("Горячие клавиши…",null,delegate{RestoreFromTray();EditHotkeys();});
   trayMenu.Items.Add("Проверить обновления…",null,delegate{CheckUpdates(true);});trayMenu.Items.Add(new ToolStripSeparator());trayMenu.Items.Add("Выход",null,delegate{ExitApplication();});
   trayMenu.Opening+=delegate{cursorItem.Checked=cursor.Checked;cursorItem.Enabled=process==null&&!finalizing&&!choosingRecordingArea;video.Text=process!=null?"Остановить запись":"Начать запись";video.Enabled=!finalizing&&!takingScreenshot&&!choosingRecordingArea;selectArea.Enabled=process==null&&!finalizing&&!takingScreenshot&&!choosingRecordingArea;refreshMonitors();};
-  tray=new NotifyIcon{Icon=Icon,Text="FrameSnap 1.3.0 — видео и скриншоты",ContextMenuStrip=trayMenu,Visible=true};tray.DoubleClick+=delegate{RestoreFromTray();};tray.BalloonTipClicked+=delegate{CheckUpdates(true);};
+  tray=new NotifyIcon{Icon=Icon,Text="FrameSnap 1.3.1 — видео и скриншоты",ContextMenuStrip=trayMenu,Visible=true};tray.DoubleClick+=delegate{RestoreFromTray();};tray.BalloonTipClicked+=delegate{CheckUpdates(true);};
  }
- public void HideToTray(){ShowInTaskbar=false;WindowState=FormWindowState.Minimized;Hide();UpdateRecordingPanel();}
+ public void HideToTray(){SavePreferences();ShowInTaskbar=false;WindowState=FormWindowState.Minimized;Hide();UpdateRecordingPanel();}
  void RestoreFromTray(){ShowInTaskbar=true;Show();WindowState=FormWindowState.Normal;Activate();SetForegroundWindow(Handle);}
  void ExitApplication(){exitRequested=true;closing=true;Close();}
- protected override void Dispose(bool disposing){if(disposing){updateCheckTimer.Dispose();updateWatch.Dispose();updateSignal.Dispose();UnregisterShortcuts();if(hotkeyWindow!=null){hotkeyWindow.Dispose();hotkeyWindow=null;}if(tray!=null){tray.Visible=false;tray.Dispose();tray=null;}if(trayMenu!=null){trayMenu.Dispose();trayMenu=null;}CloseRecordingPanel();timer.Dispose();}base.Dispose(disposing);}
+ protected override void Dispose(bool disposing){if(disposing){preferenceSave.Dispose();updateCheckTimer.Dispose();updateWatch.Dispose();updateSignal.Dispose();UnregisterShortcuts();if(hotkeyWindow!=null){hotkeyWindow.Dispose();hotkeyWindow=null;}if(tray!=null){tray.Visible=false;tray.Dispose();tray=null;}if(trayMenu!=null){trayMenu.Dispose();trayMenu=null;}CloseRecordingPanel();timer.Dispose();}base.Dispose(disposing);}
  void CloseRecordingPanel(){if(recordingPanel!=null){recordingPanel.Dispose();recordingPanel=null;}if(recordingFrame!=null){recordingFrame.Dispose();recordingFrame=null;}}
  void UpdateRecordingPanel(){
   bool showFrame=process!=null&&!stopping&&!finalizing&&!takingScreenshot&&recordingHasArea;
@@ -138,11 +155,11 @@ class Recorder : Form {
   bool restore=Visible&&WindowState!=FormWindowState.Minimized,accepted=false;choosingRecordingArea=true;
   if(startFromTray)HideToTray();else Hide();
   try{Rectangle target=Screen.AllScreens[screens.SelectedIndex].Bounds;using(var select=new Selector(target)){
-   if(select.ShowDialog()==DialogResult.OK){area=select.Selection;region.Text=area.Value.Width+" × "+area.Value.Height;resetRegion.Enabled=true;accepted=true;}
+   if(select.ShowDialog()==DialogResult.OK){area=select.Selection;region.Text=area.Value.Width+" × "+area.Value.Height;resetRegion.Enabled=true;SavePreferences();accepted=true;}
   }}finally{choosingRecordingArea=false;if(!startFromTray&&restore&&!IsDisposed){Show();Activate();}}
   if(accepted&&startFromTray&&!exitRequested)Start();
  }
- void ResetRegion(){area=null;region.Text="Выбрать область";resetRegion.Enabled=false;}
+ void ResetRegion(){area=null;region.Text="Выбрать область";resetRegion.Enabled=false;SavePreferences();}
  void TakeScreenshot(){
   if(takingScreenshot||finalizing||choosingRecordingArea)return;
   takingScreenshot=true;screenshot.Enabled=false;
@@ -178,7 +195,7 @@ class Recorder : Form {
   finally{FinishScreenshot(restore);}
   };delay.Start();
  }
- void FinishScreenshot(bool restore){takingScreenshot=false;screenshot.Enabled=true;if(restore&&!IsDisposed)Show();UpdateRecordingPanel();if(closing&&process==null&&!finalizing)Close();}
+ void FinishScreenshot(bool restore){SavePreferences();takingScreenshot=false;screenshot.Enabled=true;if(restore&&!IsDisposed)Show();UpdateRecordingPanel();if(closing&&process==null&&!finalizing)Close();}
  void AddLabel(string text,int x,int y){Controls.Add(new Label{Text=text,Location=new Point(x,y),AutoSize=true,ForeColor=Color.FromArgb(70,80,100)});}
  static string Quote(string s){return "\""+s.Replace("\"","")+"\"";}
  void LoadAudio(){try{using(var devices=new MMDeviceEnumerator()){
