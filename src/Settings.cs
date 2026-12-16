@@ -11,8 +11,7 @@ public class AppSettings {
  public int AreaVideoKey=(int)Keys.F8;public int AreaVideoModifiers=(int)(Keys.Control|Keys.Shift);
  public int QualityIndex=2;
  public string MonitorName="",MicrophoneId="",OutputFolder="";
- public bool RecordCursor=true,RecordSystemAudio=true,RecordMicrophone=false,HasRecordingArea=false;
- public int AreaX,AreaY,AreaWidth,AreaHeight;
+ public bool RecordCursor=true,RecordSystemAudio=true,RecordMicrophone=false;
  public int DrawingColor=Color.FromArgb(244,67,54).ToArgb(),DrawingWidth=4;
 
  public static string FilePath {get{return Environment.GetEnvironmentVariable("SCREENRECORDER_SETTINGS_FILE")??Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"ScreenRecorder","settings.xml");}}
