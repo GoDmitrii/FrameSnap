@@ -87,10 +87,11 @@ sealed class ScreenshotEditor:Form {
   KeyDown+=delegate(object sender,KeyEventArgs e){if(e.Control&&e.KeyCode==Keys.Z){canvas.Undo();e.SuppressKeyPress=true;}else if(e.Control&&e.KeyCode==Keys.Y){canvas.Redo();e.SuppressKeyPress=true;}else if(e.KeyCode==Keys.Delete){canvas.DeleteSelected();e.SuppressKeyPress=true;}else if(e.KeyCode==Keys.Enter){SaveResult();e.SuppressKeyPress=true;}else if(e.KeyCode==Keys.Escape){DialogResult=DialogResult.Cancel;Close();e.SuppressKeyPress=true;}};
  }
  void SizeActionButtons(){
-  int width=96,height=32;
+  actions.SuspendLayout();int width=96,height=32;
   foreach(Control button in actions.Controls){var preferred=button.GetPreferredSize(Size.Empty);width=Math.Max(width,preferred.Width+24);height=Math.Max(height,preferred.Height+8);}
-  foreach(Control button in actions.Controls)button.Size=new Size(width,height);
-  actions.Size=new Size(width+actions.Padding.Horizontal,height*actions.Controls.Count+actions.Padding.Vertical+8);
+  foreach(Control button in actions.Controls){var text=TextRenderer.MeasureText(button.Text,button.Font);width=Math.Max(width,text.Width+32);height=Math.Max(height,text.Height+16);}
+  actions.Size=new Size(width+actions.Padding.Horizontal+8,height*actions.Controls.Count+actions.Padding.Vertical+16);
+  foreach(Control button in actions.Controls){button.MinimumSize=new Size(width,height);button.Size=button.MinimumSize;}actions.ResumeLayout(true);
  }
  void BeginAdjust(Control control,MouseEventArgs e,int edges){if(e.Button!=MouseButtons.Left)return;adjusting=true;dragEdges=edges;dragStart=selection;mouseStart=System.Windows.Forms.Cursor.Position;control.Capture=true;}
  void AdjustMove(object sender,MouseEventArgs e){if(!adjusting)return;Point now=System.Windows.Forms.Cursor.Position;ApplyDrag(now.X-mouseStart.X,now.Y-mouseStart.Y);}
