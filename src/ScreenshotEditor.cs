@@ -80,10 +80,17 @@ sealed class ScreenshotEditor:Form {
   var copy=new Button{Text="Копировать",Size=new Size(96,32),Margin=new Padding(0,0,0,4),FlatStyle=FlatStyle.Flat,ForeColor=Color.White};tips.SetToolTip(copy,"Скопировать область с рисунками в буфер — "+copyShortcutName);copy.Click+=delegate{CopyResult();};actions.Controls.Add(copy);
   var save=new Button{Text="Сохранить",Size=new Size(96,32),Margin=new Padding(0,0,0,4),BackColor=Color.FromArgb(38,99,230),ForeColor=Color.White,FlatStyle=FlatStyle.Flat};tips.SetToolTip(save,"Сохранить скриншот с рисунками — Enter");save.Click+=delegate{SaveResult();};actions.Controls.Add(save);
   var cancel=new Button{Text="Отмена",Size=new Size(96,32),Margin=Padding.Empty,FlatStyle=FlatStyle.Flat,ForeColor=Color.White};cancel.Click+=delegate{DialogResult=DialogResult.Cancel;Close();};actions.Controls.Add(cancel);
+  Shown+=delegate{SizeActionButtons();LayoutSelection();};
   int[] edges={1,2,4,8,5,6,9,10};
   foreach(int edge in edges){int hit=edge;var handle=new Panel{BackColor=Color.White,Cursor=edge==1||edge==2?Cursors.SizeWE:edge==4||edge==8?Cursors.SizeNS:edge==5||edge==10?Cursors.SizeNWSE:Cursors.SizeNESW};handle.MouseDown+=delegate(object sender,MouseEventArgs e){BeginAdjust((Control)sender,e,hit);};handle.MouseMove+=AdjustMove;handle.MouseUp+=EndAdjust;frame.Add(handle);Controls.Add(handle);}
   areaGrip=new Label{AutoSize=false,Size=new Size(180,23),BackColor=Color.FromArgb(25,39,58),ForeColor=Color.White,Cursor=Cursors.SizeAll,TextAlign=ContentAlignment.MiddleCenter};tips.SetToolTip(areaGrip,"Перетащите для перемещения выделенной области");areaGrip.MouseDown+=delegate(object sender,MouseEventArgs e){BeginAdjust((Control)sender,e,0);};areaGrip.MouseMove+=AdjustMove;areaGrip.MouseUp+=EndAdjust;Controls.Add(areaGrip);LayoutSelection();
   KeyDown+=delegate(object sender,KeyEventArgs e){if(e.Control&&e.KeyCode==Keys.Z){canvas.Undo();e.SuppressKeyPress=true;}else if(e.Control&&e.KeyCode==Keys.Y){canvas.Redo();e.SuppressKeyPress=true;}else if(e.KeyCode==Keys.Delete){canvas.DeleteSelected();e.SuppressKeyPress=true;}else if(e.KeyCode==Keys.Enter){SaveResult();e.SuppressKeyPress=true;}else if(e.KeyCode==Keys.Escape){DialogResult=DialogResult.Cancel;Close();e.SuppressKeyPress=true;}};
+ }
+ void SizeActionButtons(){
+  int width=96,height=32;
+  foreach(Control button in actions.Controls){var preferred=button.GetPreferredSize(Size.Empty);width=Math.Max(width,preferred.Width+24);height=Math.Max(height,preferred.Height+8);}
+  foreach(Control button in actions.Controls)button.Size=new Size(width,height);
+  actions.Size=new Size(width+actions.Padding.Horizontal,height*actions.Controls.Count+actions.Padding.Vertical+8);
  }
  void BeginAdjust(Control control,MouseEventArgs e,int edges){if(e.Button!=MouseButtons.Left)return;adjusting=true;dragEdges=edges;dragStart=selection;mouseStart=System.Windows.Forms.Cursor.Position;control.Capture=true;}
  void AdjustMove(object sender,MouseEventArgs e){if(!adjusting)return;Point now=System.Windows.Forms.Cursor.Position;ApplyDrag(now.X-mouseStart.X,now.Y-mouseStart.Y);}
