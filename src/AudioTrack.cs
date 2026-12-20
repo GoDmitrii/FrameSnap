@@ -44,7 +44,7 @@ sealed class AudioTrack : IDisposable {
   else writer.Write(e.Buffer,0,e.BytesRecorded);
  }catch(Exception ex){Error=ex;}}}
  public void Dispose(){if(disposed)return;
-  if(started){capture.StopRecording();if(!stopped.WaitOne(5000))throw new TimeoutException("Звуковое устройство не завершило запись.");}
+  if(started){capture.StopRecording();if(!stopped.WaitOne(5000))throw new TimeoutException(L.T("Звуковое устройство не завершило запись."));}
   lock(gate){Pad(BytesAt(offset+clock.Elapsed.TotalSeconds));disposed=true;writer.Dispose();}
   capture.Dispose();stopped.Dispose();
  }

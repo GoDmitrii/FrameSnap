@@ -16,8 +16,8 @@ sealed class RecordingPanel:Form {
   var work=Screen.FromRectangle(area).WorkingArea;
   Location=new Point(Math.Max(work.Left,Math.Min(work.Right-Width,area.Right-Width-12)),Math.Max(work.Top,Math.Min(work.Bottom-Height,area.Top+12)));
   elapsed.ForeColor=Color.White;elapsed.SetBounds(12,16,128,26);elapsed.Text="● 00:00:00";elapsed.Cursor=Cursors.SizeAll;Controls.Add(elapsed);
-  var stopButton=new Button{Text="■ Стоп",BackColor=Color.FromArgb(225,55,65),ForeColor=Color.White,FlatStyle=FlatStyle.Flat};stopButton.SetBounds(145,9,90,36);stopButton.Click+=delegate{Hide();stop();};Controls.Add(stopButton);
-  var restoreButton=new Button{Text="Открыть",FlatStyle=FlatStyle.Flat,ForeColor=Color.White};restoreButton.SetBounds(245,9,92,36);restoreButton.Click+=delegate{Hide();restore();};Controls.Add(restoreButton);
+  var stopButton=new Button{Text=L.T("■ Стоп"),BackColor=Color.FromArgb(225,55,65),ForeColor=Color.White,FlatStyle=FlatStyle.Flat};stopButton.SetBounds(145,9,90,36);stopButton.Click+=delegate{Hide();stop();};Controls.Add(stopButton);
+  var restoreButton=new Button{Text=L.T("Открыть"),FlatStyle=FlatStyle.Flat,ForeColor=Color.White};restoreButton.SetBounds(245,9,92,36);restoreButton.Click+=delegate{Hide();restore();};Controls.Add(restoreButton);
   MouseEventHandler down=delegate(object sender,MouseEventArgs e){if(e.Button==MouseButtons.Left){dragging=true;dragOffset=new Point(Cursor.Position.X-Left,Cursor.Position.Y-Top);((Control)sender).Capture=true;}};
   MouseEventHandler move=delegate{if(dragging)Location=new Point(Cursor.Position.X-dragOffset.X,Cursor.Position.Y-dragOffset.Y);};
   MouseEventHandler up=delegate(object sender,MouseEventArgs e){dragging=false;((Control)sender).Capture=false;};

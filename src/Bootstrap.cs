@@ -14,9 +14,10 @@ static class Bootstrap {
  [STAThread] static void Main(string[] args){
   bool first;
   using(var single=new Mutex(true,@"Local\ScreenRecorder.Desktop.SingleInstance",out first)){
+  if(!first&&Array.IndexOf(args,"--language-restart")>=0){try{first=single.WaitOne(15000);}catch(AbandonedMutexException){first=true;}}
   if(!first){PostMessage(new IntPtr(0xffff),RestoreMessage,IntPtr.Zero,IntPtr.Zero);return;}
-  Initialize();
-  try{Run(Array.IndexOf(args,"--startup")>=0);}catch(Exception e){MessageBox.Show("Не удалось запустить программу.\n\n"+e.Message,"FrameSnap",MessageBoxButtons.OK,MessageBoxIcon.Error);}
+  Initialize();L.Initialize(AppSettings.Load(AppSettings.FilePath).Language);
+  try{Run(Array.IndexOf(args,"--startup")>=0);}catch(Exception e){MessageBox.Show(L.T("Не удалось запустить программу.\n\n")+e.Message,"FrameSnap",MessageBoxButtons.OK,MessageBoxIcon.Error);}
   finally{single.ReleaseMutex();}
   }
  }
@@ -24,7 +25,7 @@ static class Bootstrap {
  static Assembly Resolve(object sender,ResolveEventArgs args){
   if(new AssemblyName(args.Name).Name!="NAudio")return null;
   using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("ScreenRecorder.NAudio.dll")){
-   if(stream==null)throw new FileNotFoundException("Встроенная библиотека NAudio отсутствует. Пересоберите программу.");
+   if(stream==null)throw new FileNotFoundException(L.T("Встроенная библиотека NAudio отсутствует. Пересоберите программу."));
    using(var buffer=new MemoryStream()){stream.CopyTo(buffer);return Assembly.Load(buffer.ToArray());}
   }
  }

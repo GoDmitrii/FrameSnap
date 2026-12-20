@@ -1,0 +1,140 @@
+☰ Настройки|☰ Settings|☰ Einstellungen|☰ Ajustes|☰ Налаштування
+Язык|Language|Sprache|Idioma|Мова
+Готово|Ready|Bereit|Listo|Готово
+Область записи видео|Video recording area|Aufnahmebereich|Área de grabación|Область запису відео
+Монитор |Monitor |Monitor |Monitor |Монітор 
+Монитор для записи|Recording monitor|Aufnahmemonitor|Monitor de grabación|Монітор для запису
+Выбрать область|Select area|Bereich wählen|Elegir área|Вибрати область
+Сбросить|Reset|Zurücksetzen|Restablecer|Скинути
+Качество видео (без увеличения исходного размера)|Video quality (no upscaling)|Videoqualität (ohne Hochskalieren)|Calidad de vídeo (sin ampliar)|Якість відео (без збільшення)
+Записывать курсор|Record cursor|Mauszeiger aufnehmen|Grabar cursor|Записувати курсор
+Звук компьютера|Computer audio|Computerton|Audio del equipo|Звук комп’ютера
+Микрофон|Microphone|Mikrofon|Micrófono|Мікрофон
+Микрофон можно выключать и включать во время записи|You can toggle the microphone while recording|Das Mikrofon lässt sich während der Aufnahme umschalten|Puedes activar o desactivar el micrófono durante la grabación|Мікрофон можна вимикати й вмикати під час запису
+Микрофон недоступен|Microphone unavailable|Mikrofon nicht verfügbar|Micrófono no disponible|Мікрофон недоступний
+Микрофон недоступен: |Microphone unavailable: |Mikrofon nicht verfügbar: |Micrófono no disponible: |Мікрофон недоступний: 
+Микрофоны не найдены|No microphones found|Keine Mikrofone gefunden|No se encontraron micrófonos|Мікрофони не знайдено
+Папка для видео MP4|MP4 video folder|Ordner für MP4-Videos|Carpeta de vídeos MP4|Папка для відео MP4
+Обзор…|Browse…|Durchsuchen…|Examinar…|Огляд…
+●  Начать запись|●  Start recording|●  Aufnahme starten|●  Iniciar grabación|●  Почати запис
+■  Остановить|■  Stop|■  Stoppen|■  Detener|■  Зупинити
+■ Стоп|■ Stop|■ Stopp|■ Detener|■ Стоп
+Начать запись|Start recording|Aufnahme starten|Iniciar grabación|Почати запис
+Остановить запись|Stop recording|Aufnahme stoppen|Detener grabación|Зупинити запис
+Открыть папку|Open folder|Ordner öffnen|Abrir carpeta|Відкрити папку
+Открыть скриншоты|Open screenshots|Screenshots öffnen|Abrir capturas|Відкрити знімки
+Сделать скриншот|Take screenshot|Screenshot erstellen|Capturar pantalla|Зробити знімок
+Открыть программу|Open FrameSnap|FrameSnap öffnen|Abrir FrameSnap|Відкрити FrameSnap
+Открыть|Open|Öffnen|Abrir|Відкрити
+Выход|Exit|Beenden|Salir|Вихід
+Проверить обновления…|Check for updates…|Nach Updates suchen…|Buscar actualizaciones…|Перевірити оновлення…
+Горячие клавиши…|Keyboard shortcuts…|Tastenkürzel…|Atajos de teclado…|Гарячі клавіші…
+Горячие клавиши|Keyboard shortcuts|Tastenkürzel|Atajos de teclado|Гарячі клавіші
+Запускать при старте Windows|Start with Windows|Mit Windows starten|Iniciar con Windows|Запускати разом із Windows
+Автозапуск включён — при входе в Windows программа свернётся|Startup enabled — FrameSnap will start in the tray|Autostart aktiviert — FrameSnap startet im Infobereich|Inicio automático activado — FrameSnap se iniciará en la bandeja|Автозапуск увімкнено — програма запускатиметься в треї
+Автозапуск выключен|Startup disabled|Autostart deaktiviert|Inicio automático desactivado|Автозапуск вимкнено
+Не удалось изменить автозапуск|Could not change startup setting|Autostart konnte nicht geändert werden|No se pudo cambiar el inicio automático|Не вдалося змінити автозапуск
+Выбрать область и начать запись|Select area and record|Bereich wählen und aufnehmen|Elegir área y grabar|Вибрати область і почати запис
+Область и запись|Select and record|Bereich und Aufnahme|Área y grabación|Область і запис
+Выделите область мышью • Esc — отмена|Drag to select an area • Esc to cancel|Bereich mit der Maus wählen • Esc zum Abbrechen|Arrastra para elegir un área • Esc para cancelar|Виділіть область мишею • Esc — скасувати
+Выберите область большего размера.|Select a larger area.|Wählen Sie einen größeren Bereich.|Elige un área más grande.|Виберіть більшу область.
+Не удалось выбрать область|Could not select area|Bereich konnte nicht gewählt werden|No se pudo elegir el área|Не вдалося вибрати область
+Низкое (SD/480p, 15 fps)|Low (SD/480p, 15 fps)|Niedrig (SD/480p, 15 fps)|Baja (SD/480p, 15 fps)|Низька (SD/480p, 15 fps)
+Среднее (HD/720p, 25 fps)|Medium (HD/720p, 25 fps)|Mittel (HD/720p, 25 fps)|Media (HD/720p, 25 fps)|Середня (HD/720p, 25 fps)
+Высокое (Full HD/1080p, 30 fps)|High (Full HD/1080p, 30 fps)|Hoch (Full HD/1080p, 30 fps)|Alta (Full HD/1080p, 30 fps)|Висока (Full HD/1080p, 30 fps)
+Высокое+ (Full HD/1080p, 60 fps)|High+ (Full HD/1080p, 60 fps)|Hoch+ (Full HD/1080p, 60 fps)|Alta+ (Full HD/1080p, 60 fps)|Висока+ (Full HD/1080p, 60 fps)
+Максимальное (4K/2160p, 30 fps)|Maximum (4K/2160p, 30 fps)|Maximal (4K/2160p, 30 fps)|Máxima (4K/2160p, 30 fps)|Максимальна (4K/2160p, 30 fps)
+Исходное разрешение (30 fps)|Original resolution (30 fps)|Originalauflösung (30 fps)|Resolución original (30 fps)|Початкова роздільність (30 fps)
+Копировать|Copy|Kopieren|Copiar|Копіювати
+Сохранить|Save|Speichern|Guardar|Зберегти
+Отмена|Cancel|Abbrechen|Cancelar|Скасувати
+Карандаш|Pencil|Stift|Lápiz|Олівець
+Линия|Line|Linie|Línea|Лінія
+Стрелка|Arrow|Pfeil|Flecha|Стрілка
+Круг|Ellipse|Ellipse|Elipse|Еліпс
+Прямоугольник|Rectangle|Rechteck|Rectángulo|Прямокутник
+Выбрать / двигать|Select / move|Auswählen / verschieben|Seleccionar / mover|Вибрати / перемістити
+Цвет рисунка|Drawing color|Zeichenfarbe|Color del dibujo|Колір малюнка
+Толщина линии в пикселях|Line width in pixels|Linienstärke in Pixeln|Grosor de línea en píxeles|Товщина лінії в пікселях
+Отменить — Ctrl+Z|Undo — Ctrl+Z|Rückgängig — Ctrl+Z|Deshacer — Ctrl+Z|Скасувати дію — Ctrl+Z
+Повторить — Ctrl+Y|Redo — Ctrl+Y|Wiederholen — Ctrl+Y|Rehacer — Ctrl+Y|Повторити — Ctrl+Y
+Убрать все рисунки|Clear all drawings|Alle Zeichnungen entfernen|Borrar todos los dibujos|Прибрати всі малюнки
+Удалить выбранный рисунок — Delete|Delete selected drawing — Delete|Ausgewählte Zeichnung löschen — Delete|Borrar dibujo seleccionado — Delete|Видалити вибраний малюнок — Delete
+Передвинуть всю область (рисунки перемещаются вместе с ней)|Move the entire area with its drawings|Gesamten Bereich samt Zeichnungen verschieben|Mover toda el área con sus dibujos|Перемістити всю область разом із малюнками
+Перетащите для перемещения выделенной области|Drag to move the selected area|Ziehen, um den Bereich zu verschieben|Arrastra para mover el área seleccionada|Перетягніть, щоб перемістити виділену область
+Скопировать область с рисунками в буфер — |Copy area with drawings to clipboard — |Bereich mit Zeichnungen kopieren — |Copiar área con dibujos al portapapeles — |Копіювати область із малюнками в буфер — 
+Сохранить скриншот с рисунками — Enter|Save screenshot with drawings — Enter|Screenshot mit Zeichnungen speichern — Enter|Guardar captura con dibujos — Enter|Зберегти знімок із малюнками — Enter
+Скриншот скопирован — вставьте его через Ctrl+V|Screenshot copied — paste with Ctrl+V|Screenshot kopiert — mit Ctrl+V einfügen|Captura copiada — pégala con Ctrl+V|Знімок скопійовано — вставте через Ctrl+V
+Скриншот сохранён: |Screenshot saved: |Screenshot gespeichert: |Captura guardada: |Знімок збережено: 
+Скриншот отменён|Screenshot cancelled|Screenshot abgebrochen|Captura cancelada|Знімок скасовано
+Скриншот|Screenshot|Screenshot|Captura de pantalla|Знімок екрана
+Скриншоты|Screenshots|Screenshots|Capturas|Знімки екрана
+Скриншот_|Screenshot_|Screenshot_|Captura_|Знімок_
+Запись_|Recording_|Aufnahme_|Grabacion_|Запис_
+Видео|Video|Video|Vídeo|Відео
+Не удалось скопировать|Could not copy|Kopieren fehlgeschlagen|No se pudo copiar|Не вдалося скопіювати
+Не удалось сохранить скриншот|Could not save screenshot|Screenshot konnte nicht gespeichert werden|No se pudo guardar la captura|Не вдалося зберегти знімок
+Буфер обмена сейчас занят. Повторите |Clipboard is busy. Try |Die Zwischenablage ist belegt. Versuchen Sie |El portapapeles está ocupado. Prueba |Буфер обміну зайнятий. Повторіть 
+ через секунду.| again in a second.| in einer Sekunde erneut.| de nuevo en un segundo.| за секунду.
+Нажмите поле и нужную клавишу или сочетание с Ctrl, Alt, Shift.|Click a field, then press a key or a combination with Ctrl, Alt, Shift.|Feld anklicken, dann Taste oder Kombination mit Ctrl, Alt, Shift drücken.|Pulsa un campo y una tecla o combinación con Ctrl, Alt, Shift.|Натисніть поле та клавішу або поєднання з Ctrl, Alt, Shift.
+Скриншот области экрана|Screenshot of an area|Bereichsscreenshot|Captura de un área|Знімок області екрана
+Запись / Стоп видео|Start / stop recording|Aufnahme starten / stoppen|Iniciar / detener grabación|Почати / зупинити запис
+Копировать скриншот в буфер|Copy screenshot to clipboard|Screenshot in Zwischenablage|Copiar captura al portapapeles|Копіювати знімок у буфер
+Копирование работает после выделения, в режиме редактирования.|Copy is available after selecting an area, in the editor.|Kopieren ist nach der Bereichsauswahl im Editor verfügbar.|Puedes copiar tras seleccionar un área, en el editor.|Копіювання доступне після виділення області, у редакторі.
+По умолчанию|Defaults|Standard|Predeterminados|За замовчуванням
+Проверьте сочетания|Check shortcuts|Tastenkürzel prüfen|Revisa los atajos|Перевірте поєднання
+Горячие клавиши сохранены|Shortcuts saved|Tastenkürzel gespeichert|Atajos guardados|Гарячі клавіші збережено
+Горячие клавиши должны отличаться|Shortcuts must be different|Tastenkürzel müssen unterschiedlich sein|Los atajos deben ser distintos|Гарячі клавіші мають відрізнятися
+Некорректная горячая клавиша|Invalid shortcut|Ungültiges Tastenkürzel|Atajo no válido|Некоректна гаряча клавіша
+Это сочетание уже используется в редакторе|This shortcut is already used by the editor|Dieses Tastenkürzel wird bereits im Editor verwendet|Este atajo ya se usa en el editor|Це поєднання вже використовується в редакторі
+ занята другой программой| is used by another application| wird von einem anderen Programm verwendet| está en uso por otra aplicación| зайнята іншою програмою
+ недоступна (код | is unavailable (code | ist nicht verfügbar (Code | no está disponible (código | недоступна (код 
+ — скриншот • | — screenshot • | — Screenshot • | — captura • | — знімок • 
+ — запись / стоп| — record / stop| — Aufnahme / Stopp| — grabar / detener| — запис / стоп
+ — стоп| — stop| — Stopp| — detener| — стоп
+● Идёт запись  |● Recording  |● Aufnahme läuft  |● Grabando  |● Триває запис  
+Сохранение видео и звука…|Saving video and audio…|Video und Ton werden gespeichert…|Guardando vídeo y audio…|Збереження відео та звуку…
+Сохранение видео…|Saving video…|Video wird gespeichert…|Guardando vídeo…|Збереження відео…
+Сохранено: |Saved: |Gespeichert: |Guardado: |Збережено: 
+Не удалось начать запись|Could not start recording|Aufnahme konnte nicht gestartet werden|No se pudo iniciar la grabación|Не вдалося почати запис
+Ошибка записи|Recording error|Aufnahmefehler|Error de grabación|Помилка запису
+Ошибка звукового устройства: |Audio device error: |Audiogerätefehler: |Error del dispositivo de audio: |Помилка звукового пристрою: 
+Звуковое устройство не завершило запись.|The audio device did not finish recording.|Das Audiogerät hat die Aufnahme nicht beendet.|El dispositivo de audio no finalizó la grabación.|Звуковий пристрій не завершив запис.
+Ошибка сохранения. Исходная запись: |Saving failed. Original recording: |Speichern fehlgeschlagen. Originalaufnahme: |Error al guardar. Grabación original: |Помилка збереження. Початковий запис: 
+Панель скрыта: Windows не разрешила исключить её из записи. Используйте горячую клавишу.|Panel hidden: Windows could not exclude it from capture. Use the shortcut.|Bedienfeld ausgeblendet: Windows konnte es nicht von der Aufnahme ausschließen. Verwenden Sie das Tastenkürzel.|Panel oculto: Windows no pudo excluirlo de la captura. Usa el atajo.|Панель приховано: Windows не дозволила виключити її із запису. Скористайтеся гарячою клавішею.
+Не удалось открыть папку|Could not open folder|Ordner konnte nicht geöffnet werden|No se pudo abrir la carpeta|Не вдалося відкрити папку
+Не удалось сохранить настройки|Could not save settings|Einstellungen konnten nicht gespeichert werden|No se pudieron guardar los ajustes|Не вдалося зберегти налаштування
+Не удалось сохранить настройки: |Could not save settings: |Einstellungen konnten nicht gespeichert werden: |No se pudieron guardar los ajustes: |Не вдалося зберегти налаштування: 
+Завершите запись или редактирование перед обновлением.|Finish recording or editing before updating.|Beenden Sie Aufnahme oder Bearbeitung vor dem Update.|Finaliza la grabación o edición antes de actualizar.|Завершіть запис або редагування перед оновленням.
+Не удалось проверить обновления.\n|Could not check for updates.\n|Updates konnten nicht geprüft werden.\n|No se pudieron buscar actualizaciones.\n|Не вдалося перевірити оновлення.\n
+Установлена актуальная версия FrameSnap.\nУстановлено: |FrameSnap is up to date.\nInstalled: |FrameSnap ist aktuell.\nInstalliert: |FrameSnap está actualizado.\nInstalado: |Встановлено актуальну версію FrameSnap.\nВстановлено: 
+\nНа GitHub: |\nOn GitHub: |\nAuf GitHub: |\nEn GitHub: |\nНа GitHub: 
+Обновления|Updates|Updates|Actualizaciones|Оновлення
+Доступна версия |Version available: |Verfügbare Version: |Versión disponible: |Доступна версія 
+. Скачать и запустить установщик?|. Download and run the installer?|. Installationsprogramm herunterladen und starten?|. ¿Descargar y ejecutar el instalador?|. Завантажити й запустити інсталятор?
+Обновление FrameSnap|FrameSnap update|FrameSnap-Update|Actualización de FrameSnap|Оновлення FrameSnap
+Доступна FrameSnap |FrameSnap available: |FrameSnap verfügbar: |FrameSnap disponible: |Доступна FrameSnap 
+Нажмите, чтобы скачать обновление.|Click to download the update.|Klicken, um das Update herunterzuladen.|Pulsa para descargar la actualización.|Натисніть, щоб завантажити оновлення.
+Загрузка обновления…|Downloading update…|Update wird heruntergeladen…|Descargando actualización…|Завантаження оновлення…
+Не удалось скачать обновление|Could not download update|Update konnte nicht heruntergeladen werden|No se pudo descargar la actualización|Не вдалося завантажити оновлення
+Загрузка завершена. Закончите запись и повторите проверку обновлений.|Download complete. Finish recording and check again.|Download abgeschlossen. Aufnahme beenden und erneut prüfen.|Descarga completada. Finaliza la grabación y vuelve a buscar.|Завантаження завершено. Закінчіть запис і повторіть перевірку.
+Установщик изменён после загрузки|Installer changed after download|Installationsdatei wurde nach dem Download geändert|El instalador cambió después de la descarga|Інсталятор змінився після завантаження
+Установщик обновления запущен|Update installer started|Update-Installation gestartet|Instalador de actualización iniciado|Інсталятор оновлення запущено
+Не удалось запустить обновление|Could not start update|Update konnte nicht gestartet werden|No se pudo iniciar la actualización|Не вдалося запустити оновлення
+Некорректные данные обновления|Invalid update data|Ungültige Update-Daten|Datos de actualización no válidos|Некоректні дані оновлення
+Некорректная контрольная сумма обновления|Invalid update checksum|Ungültige Update-Prüfsumme|Suma de verificación no válida|Некоректна контрольна сума оновлення
+GitHub не вернул файл обновления|GitHub did not return the update file|GitHub hat keine Update-Datei geliefert|GitHub no devolvió el archivo de actualización|GitHub не повернув файл оновлення
+Файл обновления слишком большой|Update file is too large|Update-Datei ist zu groß|El archivo de actualización es demasiado grande|Файл оновлення завеликий
+Контрольная сумма установщика не совпадает. Запуск отменён.|Installer checksum mismatch. Launch cancelled.|Prüfsumme stimmt nicht überein. Start abgebrochen.|La suma de verificación no coincide. Ejecución cancelada.|Контрольна сума інсталятора не збігається. Запуск скасовано.
+Не удалось запустить программу.\n\n|Could not start FrameSnap.\n\n|FrameSnap konnte nicht gestartet werden.\n\n|No se pudo iniciar FrameSnap.\n\n|Не вдалося запустити FrameSnap.\n\n
+Встроенная библиотека NAudio отсутствует. Пересоберите программу.|Embedded NAudio library missing. Rebuild FrameSnap.|Eingebettete NAudio-Bibliothek fehlt. FrameSnap neu erstellen.|Falta la biblioteca NAudio integrada. Vuelve a compilar FrameSnap.|Вбудована бібліотека NAudio відсутня. Перезберіть програму.
+Не найден tools\\ffmpeg.exe. Распакуйте папку программы целиком или запустите «Установить FFmpeg.cmd».|tools\\ffmpeg.exe not found. Reinstall FrameSnap or extract the entire program folder.|tools\\ffmpeg.exe fehlt. FrameSnap neu installieren oder den gesamten Programmordner entpacken.|No se encontró tools\\ffmpeg.exe. Reinstala FrameSnap o extrae toda la carpeta del programa.|Не знайдено tools\\ffmpeg.exe. Перевстановіть FrameSnap або розпакуйте всю папку програми.
+О FrameSnap|About FrameSnap|Über FrameSnap|Acerca de FrameSnap|Про FrameSnap
+FrameSnap — Настройки горячих клавиш|FrameSnap — Keyboard shortcuts|FrameSnap — Tastenkürzel|FrameSnap — Atajos de teclado|FrameSnap — Гарячі клавіші
+FrameSnap — Редактирование области скриншота|FrameSnap — Screenshot editor|FrameSnap — Screenshot-Editor|FrameSnap — Editor de capturas|FrameSnap — Редактор знімків
+FrameSnap — запись экрана и скриншоты|FrameSnap — Screen recording and screenshots|FrameSnap — Bildschirmaufnahme und Screenshots|FrameSnap — Grabación de pantalla y capturas|FrameSnap — Запис екрана та знімки
+
+О программе — версия 1.4.0|About — version 1.4.0|Über — Version 1.4.0|Acerca de — versión 1.4.0|Про програму — версія 1.4.0
+FrameSnap 1.4.0 • Видео и скриншоты|FrameSnap 1.4.0 • Video and screenshots|FrameSnap 1.4.0 • Video und Screenshots|FrameSnap 1.4.0 • Vídeo y capturas|FrameSnap 1.4.0 • Відео та знімки
+FrameSnap 1.4.0 — видео и скриншоты|FrameSnap 1.4.0 — video and screenshots|FrameSnap 1.4.0 — Video und Screenshots|FrameSnap 1.4.0 — vídeo y capturas|FrameSnap 1.4.0 — відео та знімки
+FrameSnap\nВерсия 1.4.0\nЗапись экрана и скриншоты|FrameSnap\nVersion 1.4.0\nScreen recording and screenshots|FrameSnap\nVersion 1.4.0\nBildschirmaufnahme und Screenshots|FrameSnap\nVersión 1.4.0\nGrabación de pantalla y capturas|FrameSnap\nВерсія 1.4.0\nЗапис екрана та знімки

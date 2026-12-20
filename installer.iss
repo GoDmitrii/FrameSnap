@@ -1,30 +1,69 @@
 [Setup]
 AppId={{BB22EB60-97FB-4B65-B199-167015F0D60B}
 AppName=FrameSnap
-AppVersion=1.3.5
-AppVerName=FrameSnap 1.3.5 — запись видео и скриншоты
+AppVersion=1.4.0
+AppVerName=FrameSnap 1.4.0
 DefaultDirName={localappdata}\Programs\FrameSnap
 DisableDirPage=no
 DisableProgramGroupPage=yes
 DefaultGroupName=FrameSnap
 PrivilegesRequired=lowest
 WizardStyle=modern
+LanguageDetectionMethod=uilanguage
+ShowLanguageDialog=auto
+UsePreviousLanguage=yes
 SetupIconFile=assets\screen-recorder.ico
 UninstallDisplayIcon={app}\FrameSnap.exe
 OutputDir=.
-OutputBaseFilename=FrameSnap-Setup-1.3.5
+OutputBaseFilename=FrameSnap-Setup-1.4.0
 Compression=lzma2
 SolidCompression=yes
 MinVersion=10.0.19041
 CloseApplications=yes
 RestartApplications=no
-UninstallDisplayName=FrameSnap — запись экрана и скриншоты
+UninstallDisplayName=FrameSnap
 
 [Languages]
+Name: "english"; MessagesFile: "compiler:Default.isl"
+Name: "german"; MessagesFile: "compiler:Languages\German.isl"
+Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
 Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
+Name: "ukrainian"; MessagesFile: "compiler:Languages\Ukrainian.isl"
+
+[CustomMessages]
+english.LanguageCode=en
+english.StartupTask=Start FrameSnap with Windows
+english.ExtraTasks=Additional options:
+english.LaunchApp=Launch FrameSnap
+english.SetupCancelled=Installation cancelled.
+english.StillRunning=FrameSnap is still running. Wait for the recording to save. For older versions, choose Exit in the tray menu and try again.
+german.LanguageCode=de
+german.StartupTask=FrameSnap mit Windows starten
+german.ExtraTasks=Weitere Optionen:
+german.LaunchApp=FrameSnap starten
+german.SetupCancelled=Installation abgebrochen.
+german.StillRunning=FrameSnap wird noch ausgeführt. Warten Sie, bis die Aufnahme gespeichert ist. Bei älteren Versionen im Infobereich Beenden wählen und erneut versuchen.
+spanish.LanguageCode=es
+spanish.StartupTask=Iniciar FrameSnap con Windows
+spanish.ExtraTasks=Opciones adicionales:
+spanish.LaunchApp=Iniciar FrameSnap
+spanish.SetupCancelled=Instalación cancelada.
+spanish.StillRunning=FrameSnap sigue en ejecución. Espera a que se guarde la grabación. En versiones anteriores, elige Salir en la bandeja e inténtalo de nuevo.
+russian.LanguageCode=ru
+russian.StartupTask=Запускать FrameSnap при входе в Windows
+russian.ExtraTasks=Дополнительно:
+russian.LaunchApp=Запустить FrameSnap
+russian.SetupCancelled=Установка отменена.
+russian.StillRunning=Программа ещё работает. Дождитесь сохранения записи. Для старой версии выберите «Выход» в меню трея и повторите установку.
+ukrainian.LanguageCode=uk
+ukrainian.StartupTask=Запускати FrameSnap разом із Windows
+ukrainian.ExtraTasks=Додатково:
+ukrainian.LaunchApp=Запустити FrameSnap
+ukrainian.SetupCancelled=Встановлення скасовано.
+ukrainian.StillRunning=Програма ще працює. Дочекайтеся збереження запису. Для старої версії виберіть «Вихід» у меню трея та повторіть встановлення.
 
 [Tasks]
-Name: "startup"; Description: "Запускать FrameSnap при входе в Windows"; GroupDescription: "Дополнительно:"
+Name: "startup"; Description: "{cm:StartupTask}"; GroupDescription: "{cm:ExtraTasks}"
 
 [Files]
 Source: "release\FrameSnap\FrameSnap.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -45,7 +84,7 @@ Type: files; Name: "{userprograms}\Экран\Запись экрана.lnk"
 Type: dirifempty; Name: "{userprograms}\Экран"
 
 [Run]
-Filename: "{app}\FrameSnap.exe"; Description: "Запустить программу FrameSnap"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\FrameSnap.exe"; Description: "{cm:LaunchApp}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 procedure InitializeWizard();
@@ -105,13 +144,13 @@ begin
       if not CheckForMutexes('Local\ScreenRecorder.Desktop.SingleInstance') then Exit;
       while PeekMessage(Pending, 0, 0, 0, 1) do
       begin
-        if Pending.Msg = $0012 then begin Result := 'Установка отменена.'; Exit; end;
+        if Pending.Msg = $0012 then begin Result := CustomMessage('SetupCancelled'); Exit; end;
         TranslateMessage(Pending);
         DispatchMessage(Pending);
       end;
       Sleep(100);
     end;
-    Result := 'Программа ещё работает. Дождитесь сохранения записи. Если установлена старая версия, выберите «Выход» в её меню трея и повторите установку.';
+    Result := CustomMessage('StillRunning');
   end;
 end;
 
@@ -119,6 +158,7 @@ procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then
   begin
+    RegWriteStringValue(HKCU, 'Software\FrameSnap', 'InstallLanguage', ExpandConstant('{cm:LanguageCode}'));
     RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'ScreenRecorder');
     if WizardIsTaskSelected('startup') then
       RegWriteStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'FrameSnap', '"' + ExpandConstant('{app}\FrameSnap.exe') + '" --startup');

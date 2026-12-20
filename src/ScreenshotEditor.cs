@@ -52,7 +52,7 @@ sealed class ScreenshotEditor:Form {
  readonly DrawingCanvas canvas;readonly Bitmap desktop;Rectangle selection;readonly Rectangle monitor;readonly ToolTip tips=new ToolTip();readonly List<Control> frame=new List<Control>();FlowLayoutPanel toolbar,actions;Label areaGrip;Rectangle dragStart;Point mouseStart;int dragEdges;bool adjusting;readonly Keys copyShortcut;readonly string copyShortcutName;public Bitmap Result;public bool CopiedToClipboard;
  public ScreenshotEditor(Bitmap image,Rectangle source,AppSettings bindings=null){
   bindings=bindings??new AppSettings();copyShortcut=(Keys)bindings.CopyKey|(Keys)bindings.CopyModifiers;copyShortcutName=AppSettings.KeyName(bindings.CopyKey,bindings.CopyModifiers);
-  Text="FrameSnap — Редактирование области скриншота";AutoScaleMode=AutoScaleMode.None;FormBorderStyle=FormBorderStyle.None;StartPosition=FormStartPosition.Manual;ShowInTaskbar=false;TopMost=true;KeyPreview=true;DoubleBuffered=true;
+  Text=L.T("FrameSnap — Редактирование области скриншота");AutoScaleMode=AutoScaleMode.None;FormBorderStyle=FormBorderStyle.None;StartPosition=FormStartPosition.Manual;ShowInTaskbar=false;TopMost=true;KeyPreview=true;DoubleBuffered=true;
   Font=new Font("Segoe UI",9);monitor=Screen.FromRectangle(source).Bounds;Bounds=monitor;
   selection=new Rectangle(source.X-monitor.X,source.Y-monitor.Y,image.Width,image.Height);
   desktop=new Bitmap(monitor.Width,monitor.Height);using(var g=Graphics.FromImage(desktop))g.CopyFromScreen(monitor.Location,Point.Empty,monitor.Size,CopyPixelOperation.SourceCopy);
@@ -64,26 +64,26 @@ sealed class ScreenshotEditor:Form {
   int x=Math.Max(6,Math.Min(monitor.Width-toolbar.Width-6,selection.Left));
   int y=selection.Bottom+8;if(y+toolbar.Height>monitor.Height-6)y=selection.Top-toolbar.Height-8;if(y<6)y=monitor.Height-toolbar.Height-6;
   toolbar.Location=new Point(x,y);Controls.Add(toolbar);toolbar.BringToFront();
-  string[] names={"Карандаш","Линия","Стрелка","Круг","Прямоугольник","Выбрать / двигать"};
+  string[] names={L.T("Карандаш"),L.T("Линия"),L.T("Стрелка"),L.T("Круг"),L.T("Прямоугольник"),L.T("Выбрать / двигать")};
   string[] icons={"✎","╱","↗","○","□","↔"};var buttons=new List<Button>();
   for(int i=0;i<names.Length;i++){int index=i;var button=ToolButton(icons[i],names[i]);buttons.Add(button);if(i==(int)DrawingTool.Move)button.BackColor=Color.FromArgb(42,112,190);button.Click+=delegate{canvas.MoveRegionMode=false;canvas.Cursor=Cursors.Cross;canvas.Tool=(DrawingTool)index;foreach(var b in buttons)b.BackColor=Color.FromArgb(25,39,58);button.BackColor=Color.FromArgb(42,112,190);};toolbar.Controls.Add(button);}
-  var moveArea=ToolButton("▣","Передвинуть всю область (рисунки перемещаются вместе с ней)");moveArea.Click+=delegate{canvas.MoveRegionMode=true;canvas.Cursor=Cursors.SizeAll;foreach(var b in buttons)b.BackColor=Color.FromArgb(25,39,58);};toolbar.Controls.Add(moveArea);
-  var color=ToolButton("●","Цвет рисунка");color.ForeColor=canvas.Ink;color.Click+=delegate{using(var dialog=new ColorDialog{Color=canvas.Ink,FullOpen=true})if(dialog.ShowDialog(this)==DialogResult.OK){canvas.SetInk(dialog.Color);color.ForeColor=dialog.Color;}};toolbar.Controls.Add(color);
-  var width=new NumericUpDown{Minimum=1,Maximum=30,Value=(decimal)canvas.LineWidth,Width=48,Margin=new Padding(5,5,5,0)};tips.SetToolTip(width,"Толщина линии в пикселях");width.ValueChanged+=delegate{canvas.SetLineWidth((float)width.Value);};toolbar.Controls.Add(width);
-  var undo=ToolButton("↶","Отменить — Ctrl+Z");undo.Click+=delegate{canvas.Undo();};toolbar.Controls.Add(undo);
-  var redo=ToolButton("↷","Повторить — Ctrl+Y");redo.Click+=delegate{canvas.Redo();};toolbar.Controls.Add(redo);
-  var delete=ToolButton("×","Удалить выбранный рисунок — Delete");delete.Click+=delegate{canvas.DeleteSelected();};toolbar.Controls.Add(delete);
-  var clear=ToolButton("⌫","Убрать все рисунки");clear.Click+=delegate{canvas.ClearDrawing();};toolbar.Controls.Add(clear);
+  var moveArea=ToolButton("▣",L.T("Передвинуть всю область (рисунки перемещаются вместе с ней)"));moveArea.Click+=delegate{canvas.MoveRegionMode=true;canvas.Cursor=Cursors.SizeAll;foreach(var b in buttons)b.BackColor=Color.FromArgb(25,39,58);};toolbar.Controls.Add(moveArea);
+  var color=ToolButton("●",L.T("Цвет рисунка"));color.ForeColor=canvas.Ink;color.Click+=delegate{using(var dialog=new ColorDialog{Color=canvas.Ink,FullOpen=true})if(dialog.ShowDialog(this)==DialogResult.OK){canvas.SetInk(dialog.Color);color.ForeColor=dialog.Color;}};toolbar.Controls.Add(color);
+  var width=new NumericUpDown{Minimum=1,Maximum=30,Value=(decimal)canvas.LineWidth,Width=48,Margin=new Padding(5,5,5,0)};tips.SetToolTip(width,L.T("Толщина линии в пикселях"));width.ValueChanged+=delegate{canvas.SetLineWidth((float)width.Value);};toolbar.Controls.Add(width);
+  var undo=ToolButton("↶",L.T("Отменить — Ctrl+Z"));undo.Click+=delegate{canvas.Undo();};toolbar.Controls.Add(undo);
+  var redo=ToolButton("↷",L.T("Повторить — Ctrl+Y"));redo.Click+=delegate{canvas.Redo();};toolbar.Controls.Add(redo);
+  var delete=ToolButton("×",L.T("Удалить выбранный рисунок — Delete"));delete.Click+=delegate{canvas.DeleteSelected();};toolbar.Controls.Add(delete);
+  var clear=ToolButton("⌫",L.T("Убрать все рисунки"));clear.Click+=delegate{canvas.ClearDrawing();};toolbar.Controls.Add(clear);
   actions=new FlowLayoutPanel{Size=new Size(106,120),Padding=new Padding(4),BackColor=Color.FromArgb(25,39,58),FlowDirection=FlowDirection.TopDown,WrapContents=false};
   int ax=selection.Right+8;if(ax+actions.Width>monitor.Width-6)ax=selection.Left-actions.Width-8;if(ax<6)ax=monitor.Width-actions.Width-6;
   actions.Location=new Point(ax,Math.Max(6,Math.Min(monitor.Height-actions.Height-6,selection.Bottom-actions.Height)));Controls.Add(actions);actions.BringToFront();
-  var copy=new Button{Text="Копировать",Size=new Size(96,32),Margin=new Padding(0,0,0,4),FlatStyle=FlatStyle.Flat,ForeColor=Color.White};tips.SetToolTip(copy,"Скопировать область с рисунками в буфер — "+copyShortcutName);copy.Click+=delegate{CopyResult();};actions.Controls.Add(copy);
-  var save=new Button{Text="Сохранить",Size=new Size(96,32),Margin=new Padding(0,0,0,4),BackColor=Color.FromArgb(38,99,230),ForeColor=Color.White,FlatStyle=FlatStyle.Flat};tips.SetToolTip(save,"Сохранить скриншот с рисунками — Enter");save.Click+=delegate{SaveResult();};actions.Controls.Add(save);
-  var cancel=new Button{Text="Отмена",Size=new Size(96,32),Margin=Padding.Empty,FlatStyle=FlatStyle.Flat,ForeColor=Color.White};cancel.Click+=delegate{DialogResult=DialogResult.Cancel;Close();};actions.Controls.Add(cancel);
+  var copy=new Button{Text=L.T("Копировать"),Size=new Size(96,32),Margin=new Padding(0,0,0,4),FlatStyle=FlatStyle.Flat,ForeColor=Color.White};tips.SetToolTip(copy,L.T("Скопировать область с рисунками в буфер — ")+copyShortcutName);copy.Click+=delegate{CopyResult();};actions.Controls.Add(copy);
+  var save=new Button{Text=L.T("Сохранить"),Size=new Size(96,32),Margin=new Padding(0,0,0,4),BackColor=Color.FromArgb(38,99,230),ForeColor=Color.White,FlatStyle=FlatStyle.Flat};tips.SetToolTip(save,L.T("Сохранить скриншот с рисунками — Enter"));save.Click+=delegate{SaveResult();};actions.Controls.Add(save);
+  var cancel=new Button{Text=L.T("Отмена"),Size=new Size(96,32),Margin=Padding.Empty,FlatStyle=FlatStyle.Flat,ForeColor=Color.White};cancel.Click+=delegate{DialogResult=DialogResult.Cancel;Close();};actions.Controls.Add(cancel);
   Shown+=delegate{SizeActionButtons();LayoutSelection();};
   int[] edges={1,2,4,8,5,6,9,10};
   foreach(int edge in edges){int hit=edge;var handle=new Panel{BackColor=Color.White,Cursor=edge==1||edge==2?Cursors.SizeWE:edge==4||edge==8?Cursors.SizeNS:edge==5||edge==10?Cursors.SizeNWSE:Cursors.SizeNESW};handle.MouseDown+=delegate(object sender,MouseEventArgs e){BeginAdjust((Control)sender,e,hit);};handle.MouseMove+=AdjustMove;handle.MouseUp+=EndAdjust;frame.Add(handle);Controls.Add(handle);}
-  areaGrip=new Label{AutoSize=false,Size=new Size(180,23),BackColor=Color.FromArgb(25,39,58),ForeColor=Color.White,Cursor=Cursors.SizeAll,TextAlign=ContentAlignment.MiddleCenter};tips.SetToolTip(areaGrip,"Перетащите для перемещения выделенной области");areaGrip.MouseDown+=delegate(object sender,MouseEventArgs e){BeginAdjust((Control)sender,e,0);};areaGrip.MouseMove+=AdjustMove;areaGrip.MouseUp+=EndAdjust;Controls.Add(areaGrip);LayoutSelection();
+  areaGrip=new Label{AutoSize=false,Size=new Size(180,23),BackColor=Color.FromArgb(25,39,58),ForeColor=Color.White,Cursor=Cursors.SizeAll,TextAlign=ContentAlignment.MiddleCenter};tips.SetToolTip(areaGrip,L.T("Перетащите для перемещения выделенной области"));areaGrip.MouseDown+=delegate(object sender,MouseEventArgs e){BeginAdjust((Control)sender,e,0);};areaGrip.MouseMove+=AdjustMove;areaGrip.MouseUp+=EndAdjust;Controls.Add(areaGrip);LayoutSelection();
   KeyDown+=delegate(object sender,KeyEventArgs e){if(e.Control&&e.KeyCode==Keys.Z){canvas.Undo();e.SuppressKeyPress=true;}else if(e.Control&&e.KeyCode==Keys.Y){canvas.Redo();e.SuppressKeyPress=true;}else if(e.KeyCode==Keys.Delete){canvas.DeleteSelected();e.SuppressKeyPress=true;}else if(e.KeyCode==Keys.Enter){SaveResult();e.SuppressKeyPress=true;}else if(e.KeyCode==Keys.Escape){DialogResult=DialogResult.Cancel;Close();e.SuppressKeyPress=true;}};
  }
  void SizeActionButtons(){
@@ -119,7 +119,7 @@ sealed class ScreenshotEditor:Form {
  protected override void OnPaint(PaintEventArgs e){base.OnPaint(e);var border=selection;border.Inflate(1,1);using(var pen=new Pen(Color.White,1)){pen.DashStyle=DashStyle.Dot;e.Graphics.DrawRectangle(pen,border);}foreach(var p in new[]{new Point(border.Left,border.Top),new Point(border.Right,border.Top),new Point(border.Left,border.Bottom),new Point(border.Right,border.Bottom)})e.Graphics.FillRectangle(Brushes.White,p.X-2,p.Y-2,5,5);}
  protected override void Dispose(bool disposing){if(disposing){tips.Dispose();desktop.Dispose();}base.Dispose(disposing);}
  Bitmap ExportSelection(){using(var full=canvas.Export())return full.Clone(selection,System.Drawing.Imaging.PixelFormat.Format32bppArgb);}
- void CopyResult(){try{using(var image=ExportSelection())Clipboard.SetDataObject(new DataObject(DataFormats.Bitmap,image),true,5,100);CopiedToClipboard=true;DialogResult=DialogResult.OK;Close();}catch(System.Runtime.InteropServices.ExternalException){MessageBox.Show(this,"Буфер обмена сейчас занят. Повторите "+copyShortcutName+" через секунду.","Не удалось скопировать");}}
+ void CopyResult(){try{using(var image=ExportSelection())Clipboard.SetDataObject(new DataObject(DataFormats.Bitmap,image),true,5,100);CopiedToClipboard=true;DialogResult=DialogResult.OK;Close();}catch(System.Runtime.InteropServices.ExternalException){MessageBox.Show(this,L.T("Буфер обмена сейчас занят. Повторите ")+copyShortcutName+L.T(" через секунду."),L.T("Не удалось скопировать"));}}
  protected override bool ProcessCmdKey(ref Message msg,Keys keyData){if(keyData==copyShortcut){CopyResult();return true;}return base.ProcessCmdKey(ref msg,keyData);}
  void SaveResult(){Result=ExportSelection();DialogResult=DialogResult.OK;Close();}
 }
